@@ -76674,8 +76674,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -37.698,
-          79.84
+          -39.972,
+          80.263
         ],
         "facing": "SE"
       }
@@ -76709,8 +76709,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -35.207,
-          76.068
+          -38.135,
+          79.474
         ],
         "facing": "SE"
       }
@@ -76744,8 +76744,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -39.353,
-          71.764
+          -35.417,
+          78.124
         ],
         "facing": "SE"
       }
@@ -76779,8 +76779,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -44.598,
-          74.932
+          -35.428,
+          74.87
         ],
         "facing": "SE"
       }
@@ -76814,8 +76814,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -43.286,
-          79.339
+          -38.461,
+          71.917
         ],
         "facing": "SE"
       }
@@ -76824,6 +76824,146 @@
   },
   {
     "id": "caravan-gold-drop-6",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -42.868,
+          72.976
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-7",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -45.278,
+          75.829
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-8",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -43.649,
+          78.439
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-9",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -41.616,
+          80.059
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-10",
     "kind": "ball",
     "aliases": [],
     "district": "maghreb",
@@ -76858,7 +76998,7 @@
     "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
   },
   {
-    "id": "caravan-gold-drop-7",
+    "id": "caravan-gold-drop-11",
     "kind": "ball",
     "aliases": [],
     "district": "maghreb",
@@ -76884,8 +77024,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -29.233,
-          125.501
+          -30.222,
+          125.975
         ],
         "facing": "SE"
       }
@@ -76893,7 +77033,7 @@
     "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
   },
   {
-    "id": "caravan-gold-drop-8",
+    "id": "caravan-gold-drop-12",
     "kind": "ball",
     "aliases": [],
     "district": "maghreb",
@@ -76919,8 +77059,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -28.257,
-          122.501
+          -28.773,
+          124.471
         ],
         "facing": "SE"
       }
@@ -76928,7 +77068,7 @@
     "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
   },
   {
-    "id": "caravan-gold-drop-9",
+    "id": "caravan-gold-drop-13",
     "kind": "ball",
     "aliases": [],
     "district": "maghreb",
@@ -76954,8 +77094,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -31.763,
-          119.735
+          -27.813,
+          122.281
         ],
         "facing": "SE"
       }
@@ -76963,7 +77103,77 @@
     "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
   },
   {
-    "id": "caravan-gold-drop-10",
+    "id": "caravan-gold-drop-14",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -30.134,
+          120.583
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-15",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -33.542,
+          119.947
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-16",
     "kind": "ball",
     "aliases": [],
     "district": "maghreb",
@@ -76998,216 +77208,6 @@
     "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
   },
   {
-    "id": "caravan-gold-drop-11",
-    "kind": "ball",
-    "aliases": [],
-    "district": "maghreb",
-    "depiction": "full",
-    "look": {
-      "base": "ball",
-      "garment": "none",
-      "headwear": "none",
-      "prop": "none",
-      "colours": {
-        "skin": "skin-5",
-        "hair": "hair-brown",
-        "garmentPrimary": "brass",
-        "garmentSecondary": "brass",
-        "headwear": "brass",
-        "prop": "brass"
-      }
-    },
-    "loop": 240,
-    "script": [
-      {
-        "from": 0,
-        "to": 240,
-        "action": "ball_still",
-        "at": [
-          -35.254,
-          125.129
-        ],
-        "facing": "SE"
-      }
-    ],
-    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
-  },
-  {
-    "id": "caravan-gold-drop-12",
-    "kind": "ball",
-    "aliases": [],
-    "district": "maghreb",
-    "depiction": "full",
-    "look": {
-      "base": "ball",
-      "garment": "none",
-      "headwear": "none",
-      "prop": "none",
-      "colours": {
-        "skin": "skin-5",
-        "hair": "hair-brown",
-        "garmentPrimary": "brass",
-        "garmentSecondary": "brass",
-        "headwear": "brass",
-        "prop": "brass"
-      }
-    },
-    "loop": 240,
-    "script": [
-      {
-        "from": 0,
-        "to": 240,
-        "action": "ball_still",
-        "at": [
-          -32.845,
-          125.702
-        ],
-        "facing": "SE"
-      }
-    ],
-    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
-  },
-  {
-    "id": "caravan-gold-drop-13",
-    "kind": "ball",
-    "aliases": [],
-    "district": "maghreb",
-    "depiction": "full",
-    "look": {
-      "base": "ball",
-      "garment": "none",
-      "headwear": "none",
-      "prop": "none",
-      "colours": {
-        "skin": "skin-5",
-        "hair": "hair-brown",
-        "garmentPrimary": "brass",
-        "garmentSecondary": "brass",
-        "headwear": "brass",
-        "prop": "brass"
-      }
-    },
-    "loop": 240,
-    "script": [
-      {
-        "from": 0,
-        "to": 240,
-        "action": "ball_still",
-        "at": [
-          -13.424,
-          115.924
-        ],
-        "facing": "SE"
-      }
-    ],
-    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
-  },
-  {
-    "id": "caravan-gold-drop-14",
-    "kind": "ball",
-    "aliases": [],
-    "district": "maghreb",
-    "depiction": "full",
-    "look": {
-      "base": "ball",
-      "garment": "none",
-      "headwear": "none",
-      "prop": "none",
-      "colours": {
-        "skin": "skin-5",
-        "hair": "hair-brown",
-        "garmentPrimary": "brass",
-        "garmentSecondary": "brass",
-        "headwear": "brass",
-        "prop": "brass"
-      }
-    },
-    "loop": 240,
-    "script": [
-      {
-        "from": 0,
-        "to": 240,
-        "action": "ball_still",
-        "at": [
-          -11.099,
-          109.133
-        ],
-        "facing": "SE"
-      }
-    ],
-    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
-  },
-  {
-    "id": "caravan-gold-drop-15",
-    "kind": "ball",
-    "aliases": [],
-    "district": "maghreb",
-    "depiction": "full",
-    "look": {
-      "base": "ball",
-      "garment": "none",
-      "headwear": "none",
-      "prop": "none",
-      "colours": {
-        "skin": "skin-5",
-        "hair": "hair-brown",
-        "garmentPrimary": "brass",
-        "garmentSecondary": "brass",
-        "headwear": "brass",
-        "prop": "brass"
-      }
-    },
-    "loop": 240,
-    "script": [
-      {
-        "from": 0,
-        "to": 240,
-        "action": "ball_still",
-        "at": [
-          -19.594,
-          105.648
-        ],
-        "facing": "SE"
-      }
-    ],
-    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
-  },
-  {
-    "id": "caravan-gold-drop-16",
-    "kind": "ball",
-    "aliases": [],
-    "district": "maghreb",
-    "depiction": "full",
-    "look": {
-      "base": "ball",
-      "garment": "none",
-      "headwear": "none",
-      "prop": "none",
-      "colours": {
-        "skin": "skin-5",
-        "hair": "hair-brown",
-        "garmentPrimary": "brass",
-        "garmentSecondary": "brass",
-        "headwear": "brass",
-        "prop": "brass"
-      }
-    },
-    "loop": 240,
-    "script": [
-      {
-        "from": 0,
-        "to": 240,
-        "action": "ball_still",
-        "at": [
-          -22.892,
-          112.884
-        ],
-        "facing": "SE"
-      }
-    ],
-    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
-  },
-  {
     "id": "caravan-gold-drop-17",
     "kind": "ball",
     "aliases": [],
@@ -77234,8 +77234,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -18.484,
-          116.643
+          -35.982,
+          124.215
         ],
         "facing": "SE"
       }
@@ -77269,8 +77269,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -36.799,
-          100.46
+          -34.188,
+          125.263
         ],
         "facing": "SE"
       }
@@ -77304,8 +77304,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -32.734,
-          100.955
+          -32.884,
+          126.195
         ],
         "facing": "SE"
       }
@@ -77339,8 +77339,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -31.359,
-          100.459
+          -16.903,
+          116.286
         ],
         "facing": "SE"
       }
@@ -77374,8 +77374,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -26.753,
-          97.282
+          -14.04,
+          116.21
         ],
         "facing": "SE"
       }
@@ -77409,8 +77409,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -30.446,
-          92.247
+          -11.131,
+          112.939
         ],
         "facing": "SE"
       }
@@ -77444,8 +77444,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -38.111,
-          91.753
+          -11.508,
+          107.582
         ],
         "facing": "SE"
       }
@@ -77479,8 +77479,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -45.594,
-          92.447
+          -17.36,
+          105.716
         ],
         "facing": "SE"
       }
@@ -77514,8 +77514,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -46.907,
-          99.654
+          -22.923,
+          108.152
         ],
         "facing": "SE"
       }
@@ -77549,8 +77549,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -40.969,
-          100.459
+          -22.718,
+          113.232
         ],
         "facing": "SE"
       }
@@ -77584,8 +77584,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -41.281,
-          100.953
+          -19.886,
+          116.239
         ],
         "facing": "SE"
       }
@@ -77619,8 +77619,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -28.969,
-          100.516
+          -16.464,
+          113.225
         ],
         "facing": "SE"
       }
@@ -77654,8 +77654,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -31.396,
-          91.753
+          -14.315,
+          112.921
         ],
         "facing": "SE"
       }
@@ -77689,8 +77689,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -44.332,
-          92.19
+          -13.699,
+          111.101
         ],
         "facing": "SE"
       }
@@ -77724,8 +77724,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -46.419,
-          92.461
+          -15.089,
+          108.636
         ],
         "facing": "SE"
       }
@@ -77759,8 +77759,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -38.913,
-          100.46
+          -18.746,
+          109.096
         ],
         "facing": "SE"
       }
@@ -77794,8 +77794,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -26.753,
-          98.689
+          -20.762,
+          110.721
         ],
         "facing": "SE"
       }
@@ -77829,8 +77829,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -34.346,
-          92.247
+          -19.601,
+          112.35
         ],
         "facing": "SE"
       }
@@ -77864,8 +77864,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -45.949,
-          92.109
+          -18.079,
+          113.629
         ],
         "facing": "SE"
       }
@@ -77899,8 +77899,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -45.919,
-          92.655
+          6.234,
+          121.766
         ],
         "facing": "SE"
       }
@@ -77934,8 +77934,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -47.247,
-          97.051
+          9.275,
+          121.348
         ],
         "facing": "SE"
       }
@@ -77969,8 +77969,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -39.205,
-          100.46
+          10.785,
+          117.772
         ],
         "facing": "SE"
       }
@@ -78004,8 +78004,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -26.759,
-          98.984
+          7.539,
+          113.917
         ],
         "facing": "SE"
       }
@@ -78039,8 +78039,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -34.053,
-          92.247
+          2.281,
+          115.619
         ],
         "facing": "SE"
       }
@@ -78074,8 +78074,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -45.477,
-          91.86
+          1.141,
+          119.671
         ],
         "facing": "SE"
       }
@@ -78109,8 +78109,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -46.753,
-          97.413
+          4.125,
+          121.468
         ],
         "facing": "SE"
       }
@@ -78144,7 +78144,7 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -36.255,
+          -40.115,
           100.955
         ],
         "facing": "SE"
@@ -78179,8 +78179,8 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -27.247,
-          96.031
+          -34.012,
+          100.46
         ],
         "facing": "SE"
       }
@@ -78214,12 +78214,2952 @@
         "to": 240,
         "action": "ball_still",
         "at": [
-          -36.86,
+          -31.027,
+          100.953
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-46",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -27.473,
+          99.547
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-47",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -26.729,
+          94.909
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-48",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -29.856,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-49",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -34.573,
           91.753
         ],
         "facing": "SE"
       }
     ],
     "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-50",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -39.29,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-51",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -44.015,
+          91.74
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-52",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.753,
+          94.787
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-53",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.907,
+          99.654
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-54",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -42.625,
+          100.457
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-55",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -42.987,
+          100.952
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-56",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -42.321,
+          100.457
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-57",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -38.325,
+          100.955
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-58",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -32.429,
+          100.46
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-59",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -26.831,
+          99.302
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-60",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -27.381,
+          93.54
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-61",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -32.575,
+          91.753
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-62",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -38.471,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-63",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -44.413,
+          91.702
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-64",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.753,
+          95.18
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-65",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -47.247,
+          94.773
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-66",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.753,
+          96.802
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-67",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -44.438,
+          100.95
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-68",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -38.913,
+          100.46
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-69",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -33.017,
+          100.955
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-70",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -27.589,
+          99.722
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-71",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -26.77,
+          93.851
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-72",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -31.987,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-73",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -37.884,
+          91.753
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-74",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -43.689,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-75",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.652,
+          92.714
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-76",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.753,
+          94.924
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-77",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.705,
+          99.94
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-78",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -40.974,
+          100.459
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-79",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -35.078,
+          100.955
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-80",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -29.237,
+          100.532
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-81",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -26.753,
+          96.033
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-82",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -29.926,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-83",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -35.822,
+          91.753
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-84",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -41.248,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-85",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -39.862,
+          91.753
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-86",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -46.753,
+          94.273
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-87",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -47.073,
+          99.333
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-88",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -41.561,
+          100.458
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-89",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -35.666,
+          100.955
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-90",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -29.775,
+          100.466
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-91",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -26.753,
+          96.621
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-92",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -29.339,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-93",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -35.235,
+          91.753
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-94",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -39.013,
+          92.247
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-95",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -40.313,
+          103.376
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-96",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -39.677,
+          103.217
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-97",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -40.596,
+          103.536
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-98",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -39.394,
+          102.899
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-99",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -40.879,
+          103.217
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-100",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -39.111,
+          103.536
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-101",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -41.162,
+          103.035
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-102",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -36.247,
+          103.376
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-103",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -35.611,
+          103.217
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-104",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -36.53,
+          103.536
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-105",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -35.328,
+          102.899
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-106",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -36.813,
+          103.217
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-107",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -35.045,
+          103.536
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-108",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -37.096,
+          103.035
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-109",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -32.182,
+          103.376
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-110",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -31.545,
+          103.217
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-111",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -32.464,
+          103.536
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-112",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -31.262,
+          102.899
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-113",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -32.747,
+          103.217
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-114",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -30.98,
+          103.536
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-drop-115",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -33.03,
+          103.035
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "Gold the caravan let fall on the sand, glinting until someone gathers it"
+  },
+  {
+    "id": "caravan-gold-stash-1",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -31,
+          96.5
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-2",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -41,
+          96.5
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-3",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -40,
+          76
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-4",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -32,
+          123
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-5",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -17,
+          111
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-6",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          6,
+          118
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-7",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -31,
+          132
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-8",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -44,
+          110
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-9",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -23,
+          109
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-10",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -36,
+          113
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-11",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -14,
+          100
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-12",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -28,
+          86
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-13",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -12,
+          86
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
+  },
+  {
+    "id": "caravan-gold-stash-14",
+    "kind": "ball",
+    "aliases": [],
+    "district": "maghreb",
+    "depiction": "full",
+    "look": {
+      "base": "ball",
+      "garment": "none",
+      "headwear": "none",
+      "prop": "none",
+      "colours": {
+        "skin": "skin-5",
+        "hair": "hair-brown",
+        "garmentPrimary": "brass",
+        "garmentSecondary": "brass",
+        "headwear": "brass",
+        "prop": "brass"
+      }
+    },
+    "loop": 240,
+    "script": [
+      {
+        "from": 0,
+        "to": 240,
+        "action": "ball_still",
+        "at": [
+          -22,
+          120
+        ],
+        "facing": "SE"
+      }
+    ],
+    "role": "A stash of the caravan’s gold, glinting in the sun"
   }
 ]
