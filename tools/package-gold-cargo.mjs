@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 
 const output = path.resolve(
-  process.argv[2] || '/tmp/gold-caravan-realistic-3d.zip',
+  process.argv[2] || '/tmp/gold-caravan-overflow-3d.zip',
 );
 const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'gold-cargo-pack-'));
 try {
@@ -41,7 +41,11 @@ try {
     staging + '/VIEW-INTEGRITY.json',
     JSON.stringify({ format: 'lossless WebP', views }, null, 2) + '\n',
   );
-  for (const name of ['gold-cargo-scene', 'elephant-reference-match']) {
+  for (const name of [
+    'gold-cargo-scene',
+    'elephant-reference-match',
+    'gold-overflow-detail',
+  ]) {
     await sharp(staging + '/' + name + '.png')
       .jpeg({ quality: 94, chromaSubsampling: '4:4:4' })
       .toFile(staging + '/' + name + '.jpg');
@@ -55,7 +59,8 @@ try {
       .replaceAll(
         'elephant-reference-match.png',
         'elephant-reference-match.jpg',
-      ) +
+      )
+      .replaceAll('gold-overflow-detail.png', 'gold-overflow-detail.jpg') +
       '\nScene images in this ZIP are JPEG previews. Transparent directions use lossless WebP with verified visible pixel hashes in VIEW-INTEGRITY.json. Original PNG renders remain in the repository.\n',
   );
   await fs.mkdir(staging + '/reference', { recursive: true });
@@ -100,11 +105,51 @@ try {
     'art/sprites/source/gold-carriers/six-faces.png',
     'art/sprites/source/gold-carriers/inventory.json',
   ];
+  const sourceArt = [];
   for (const file of files) {
-    const target = path.join(staging, 'source', file);
+    const master =
+      file === 'art/sprites/source/gold-cargo/refined-materials.png' ||
+      file === 'art/sprites/source/gold-carriers/six-faces.png';
+    const packed = master ? file.replace(/\.png$/, '.webp') : file;
+    const target = path.join(staging, 'source', packed);
     await fs.mkdir(path.dirname(target), { recursive: true });
-    await fs.copyFile(file, target);
+    if (master) {
+      await sharp(file).webp({ lossless: true, effort: 6 }).toFile(target);
+      const original = await sharp(file).ensureAlpha().raw().toBuffer();
+      const decoded = await sharp(target).ensureAlpha().raw().toBuffer();
+      if (!original.equals(decoded))
+        throw Error('Source artwork pixels changed: ' + file);
+      const metadata = await sharp(file).metadata();
+      sourceArt.push({
+        originalFile: file,
+        originalPngSha256: createHash('sha256')
+          .update(await fs.readFile(file))
+          .digest('hex'),
+        packedFile: 'source/' + packed,
+        width: metadata.width,
+        height: metadata.height,
+        rgbaSha256: createHash('sha256').update(decoded).digest('hex'),
+      });
+    } else await fs.copyFile(file, target);
   }
+  await fs.writeFile(
+    staging + '/SOURCE-ART-INTEGRITY.json',
+    JSON.stringify(
+      {
+        format:
+          'lossless WebP at the original full resolution; every decoded RGBA byte verified',
+        originals:
+          'Unmodified PNG masters remain at the original repository paths; inventories retain their original PNG checksums.',
+        images: sourceArt,
+      },
+      null,
+      2,
+    ) + '\n',
+  );
+  await fs.appendFile(
+    staging + '/README.md',
+    '\nThe two large source-art masters are packed as lossless, full-resolution WebP. SOURCE-ART-INTEGRITY.json verifies every decoded RGBA byte and records the original PNG hashes. All runtime textures remain unchanged PNGs. Original PNG masters remain in the repository; source scripts target that checkout. The HD animation is published separately; the included MP4 is a smaller preview of the same full sequence.\n',
+  );
   execFileSync(
     'python3',
     [

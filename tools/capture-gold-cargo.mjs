@@ -4,6 +4,8 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 
 const out = 'web/public/models/gold-cargo';
+const hdOutput =
+  process.env.CARGO_HD_OUTPUT || '/tmp/gold-caravan-overflow-hd.mp4';
 const frames = '.playwright/gold-cargo-frames';
 await fs.rm(frames, { recursive: true, force: true });
 await fs.mkdir(frames, { recursive: true });
@@ -116,6 +118,18 @@ try {
     out + '/elephant-reference-match.png',
     Buffer.from(elephant.split(',')[1], 'base64'),
   );
+  await load('treasury-collection');
+  await page.setViewportSize({ width: 1280, height: 960 });
+  const treasure = await page.evaluate(() => {
+    window.dispatchEvent(new Event('resize'));
+    const v = window.__goldCargo;
+    v.angle('isometric');
+    return v.renderer.domElement.toDataURL('image/png');
+  });
+  await fs.writeFile(
+    out + '/gold-overflow-detail.png',
+    Buffer.from(treasure.split(',')[1], 'base64'),
+  );
   await load('procession-scene');
   await page.setViewportSize({ width: 1280, height: 960 });
   await page.evaluate(() => {
@@ -223,6 +237,7 @@ try {
         fps: 24,
         seconds: 20,
         directions,
+        revision: manifest.revision,
         source:
           'Actual articulated GLBs recorded in the local Three.js renderer',
         errors,
@@ -258,7 +273,7 @@ execFileSync(
     'yuv420p',
     '-movflags',
     '+faststart',
-    '/tmp/gold-caravan-realistic-hd.mp4',
+    hdOutput,
   ],
   { stdio: 'inherit' },
 );
@@ -279,11 +294,11 @@ execFileSync(
     '-c:v',
     'libx264',
     '-crf',
-    '25',
+    '26',
     '-maxrate',
-    '1.2M',
+    '800k',
     '-bufsize',
-    '2.4M',
+    '1600k',
     '-pix_fmt',
     'yuv420p',
     '-movflags',
@@ -314,17 +329,7 @@ for (const file of ['gold-cargo-animation.mp4', 'gold-cargo-animation.gif'])
     ['-v', 'error', '-i', out + '/' + file, '-f', 'null', '-'],
     { stdio: 'inherit' },
   );
-execFileSync(
-  'ffmpeg',
-  [
-    '-v',
-    'error',
-    '-i',
-    '/tmp/gold-caravan-realistic-hd.mp4',
-    '-f',
-    'null',
-    '-',
-  ],
-  { stdio: 'inherit' },
-);
+execFileSync('ffmpeg', ['-v', 'error', '-i', hdOutput, '-f', 'null', '-'], {
+  stdio: 'inherit',
+});
 console.log('Encoded and decoded both complete 20-second previews.');

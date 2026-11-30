@@ -35,6 +35,17 @@ a domed roof and finials. No generated text or sacred symbols are present.
 The scene is an artistic reconstruction, not a newly researched historical
 claim about the elephant.
 
+The gold-overflow revision fills baskets, bowls and chests above their rims
+with layered mounds of solid, bevelled coins. Raised coin borders, plain
+medallion relief, warm face/edge colour variation and counted stacks make
+individual pieces readable. Coins overlap the container lips, while the
+stationary treasury has a broad spill sloping from the open chest to a loose
+floor apron, extra full baskets, ingots and coin piles. The portable giving
+scene has additional foreground gold. Floor scatter belongs to the stationary
+treasury; the animals and carriers keep their supported loads. The native
+treasury sits slightly farther inside its original cleared plot to contain
+the larger spill. The approved elephant anatomy and howdah are retained.
+
 ## Materials and the portable bundle
 
 Fine albedo PNGs and derived tangent-space normal maps provide skin creases,
@@ -106,12 +117,18 @@ cargo.setMode('Rest');
 
 The MP4 is a twenty-second actual-model tour. The separately published HD
 version retains the full recorded resolution. Transparent PNG directions and
-`elephant-reference-match.png` also render the actual meshes. The generated
-`elephant-reference-study.png` is design-reference artwork, clearly separate
-from those mesh previews. Original generated material and facial PNGs are
+`elephant-reference-match.png` also render the actual meshes.
+`gold-overflow-detail.png` is a close view of the actual treasury and spill.
+The generated `elephant-reference-study.png` is design-reference artwork,
+clearly separate from those mesh previews. Original material and facial PNGs are
 preserved in the repository; prepared material maps and relevant source
 artwork/scripts are included in the bundle. Source scripts target a repository
-checkout; viewing the extracted bundle needs no build step.
+checkout; viewing the extracted bundle needs no build step. To fit the added
+treasure into one ZIP, the two large source-art masters are stored as lossless
+WebP at their full original resolution. Every decoded RGBA byte is compared,
+and `SOURCE-ART-INTEGRITY.json` records the original PNG and decoded pixel
+hashes. All runtime texture PNGs retain their original bytes. The ZIP contains
+a smaller MP4 of the entire sequence; the HD recording is published separately.
 
 Rebuild using `tools/prepare-gold-cargo-refinement.mjs`,
 `tools/prepare-gold-carrier-art.mjs`, then:
@@ -120,7 +137,7 @@ Rebuild using `tools/prepare-gold-cargo-refinement.mjs`,
 node --import tsx tools/export-refined-gold-cargo.mjs
 node tools/optimize-gold-cargo.mjs
 node tools/capture-gold-cargo.mjs
-node tools/package-gold-cargo.mjs /tmp/gold-caravan-realistic-3d.zip
+node tools/package-gold-cargo.mjs /tmp/gold-caravan-overflow-3d.zip
 ```
 
 Validation covers loop closure, reference-specific proportions, planted feet,

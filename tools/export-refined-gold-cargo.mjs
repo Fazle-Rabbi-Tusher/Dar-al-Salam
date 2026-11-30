@@ -397,7 +397,7 @@ await fs.writeFile(
   JSON.stringify(
     {
       format: 'glTF 2.0 binary',
-      revision: 'natural-anatomy-v2',
+      revision: 'gold-overflow-v3',
       units: 'meters',
       ticksPerSecond: 12,
       loopTicks: 240,

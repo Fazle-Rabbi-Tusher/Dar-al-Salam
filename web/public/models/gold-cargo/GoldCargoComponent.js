@@ -124,6 +124,8 @@ export async function createGoldCargo({
       ['water-skins', [3.4, 0, -0.1], 0, 1, 'still', ''],
       ['gold-bowl', [2, 0, 3.7], 0, 1, 'still', ''],
       ['gold-basket', [-3, 0, 0.9], 0, 0.9, 'still', ''],
+      ['coin-hoard', [2.3, 0, 4.5], -0.15, 0.9, 'still', ''],
+      ['gold-ingots', [3.7, 0, 4.3], 0.15, 0.9, 'still', ''],
       ['people/mansa-musa-mounted', [0, 0, 0.8], 0, 1.2, 'still', ''],
       ['people/overhead-gold-bearer', [-0.8, 0, 3.5], 0, 1, 'still', ''],
       ['people/paired-chest-carriers', [1.8, 0, -1.2], 0, 1, 'still', ''],

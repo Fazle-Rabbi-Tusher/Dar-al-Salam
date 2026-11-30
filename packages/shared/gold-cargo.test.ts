@@ -7,6 +7,7 @@ import {
   cargoElephant,
   cargoCamel,
   cargoPropRig,
+  treasuryCollection,
   nativeCargoActors,
   type CargoFace,
 } from './gold-cargo';
@@ -43,7 +44,7 @@ describe('the loaded elephant and detailed gold cargo', () => {
       manifest = JSON.parse(readFileSync(folder + 'manifest.json', 'utf8'));
     expect(manifest.models).toHaveLength(17);
     expect(manifest.people).toHaveLength(10);
-    expect(manifest.revision).toBe('natural-anatomy-v2');
+    expect(manifest.revision).toBe('gold-overflow-v3');
     for (const texture of manifest.textures) {
       const bytes = readFileSync(folder + texture.file);
       expect(bytes.length).toBe(texture.bytes);
@@ -74,7 +75,9 @@ describe('the loaded elephant and detailed gold cargo', () => {
       ).toBe(true);
       for (const material of json.materials)
         if (/^(eye|ivory):/.test(material.name))
-          expect(material.pbrMetallicRoughness?.baseColorTexture).toBeUndefined();
+          expect(
+            material.pbrMetallicRoughness?.baseColorTexture,
+          ).toBeUndefined();
       expect(json.buffers.every((b: { uri?: string }) => !b.uri)).toBe(true);
       if (m.id.endsWith('-loaded'))
         expect(m.animations).toEqual(['Walk', 'Rest']);
@@ -110,6 +113,38 @@ describe('the loaded elephant and detailed gold cargo', () => {
           if (t === 240) expect(value.matrix).toEqual(initial.get(key)!.matrix);
         }
       }
+    }
+  });
+  it('heaps coins above the container rims and keeps the loose treasury spill on the ground', () => {
+    for (const [id, rim, crest] of [
+      ['gold-basket', 22, 29],
+      ['gold-bowl', 7.6, 13],
+      ['treasure-chest', 12, 19],
+    ] as const) {
+      const points = [...rigMatrices(cargoPropRig(id)).values()]
+        .filter((item) => item.node.name !== 'chest-lid')
+        .flatMap((item) => (item.node.faces || []) as CargoFace[])
+        .filter((f) => f.cargoMaterial === 'gold')
+        .flatMap((f) => f.points);
+      expect(Math.max(...points.map((p) => p[1]))).toBeGreaterThan(crest);
+      expect(points.filter((p) => p[1] > rim + 2).length).toBeGreaterThan(500);
+    }
+    const spill = [...rigMatrices(treasuryCollection()).values()].find(
+      (item) => item.node.name === 'gold-overflow-and-counted-stacks',
+    )!.node.faces!;
+    const points = spill.flatMap((f) => f.points);
+    expect(Math.min(...points.map((p) => p[1]))).toBeGreaterThanOrEqual(-1e-6);
+    expect(Math.min(...points.map((p) => p[1]))).toBeLessThan(0.05);
+    expect(Math.max(...points.map((p) => p[2]))).toBeGreaterThan(60);
+    for (const t of [0, 91.5, 240]) {
+      const native = [...rigMatrices(nativeCargoActors(t)).keys()];
+      expect(
+        native.some((key) => key.endsWith('/gold-overflow-and-counted-stacks')),
+      ).toBe(true);
+      const animal = [...rigMatrices(cargoElephant(t)).keys()];
+      expect(
+        animal.some((key) => key.endsWith('/gold-overflow-and-counted-stacks')),
+      ).toBe(false);
     }
   });
   it('plants support feet in world space while the walking animal turns', () => {

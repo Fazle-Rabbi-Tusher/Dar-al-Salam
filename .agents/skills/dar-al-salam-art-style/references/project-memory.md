@@ -165,6 +165,13 @@ extracted from an attached document. New explicit owner instructions override th
   every dependency in the one ZIP below 30,000,000 bytes. Label design-reference
   artwork separately from actual mesh previews. See `docs/gold-cargo-3d.md`.
 
+- **Overflowing gold (30 November 2026):** the owner wants visibly more gold
+  elements and coins, with treasure overflowing its containers. Keep the
+  approved elephant anatomy and enclosed howdah. Heap actual solid coins above
+  basket, bowl and chest rims; include visible coin edges, counted stacks,
+  ingots, extra full containers and a grounded treasury spill. Preserve the
+  supported moving loads, deterministic animation and existing delivery limit.
+
 ## Reference locations
 
 The four examples under this skill's `assets/` directory are portable original

@@ -1,6 +1,6 @@
 {
   "format": "glTF 2.0 binary",
-  "revision": "natural-anatomy-v2",
+  "revision": "gold-overflow-v3",
   "units": "meters",
   "ticksPerSecond": 12,
   "loopTicks": 240,
@@ -9,8 +9,8 @@
     {
       "id": "elephant-loaded",
       "file": "elephant-loaded.glb",
-      "bytes": 5092128,
-      "sha256": "619bad387c5ce19b55ac340764fa37d7c0d361303bb4544773c6b2b819d1cbfe",
+      "bytes": 5863036,
+      "sha256": "d849b5c024013e7bf18390a44501bc450aa0db6250efeac0c22cfc865cabdf05",
       "nodes": 92,
       "animations": [
         "Walk",
@@ -23,8 +23,8 @@
     {
       "id": "camel-loaded",
       "file": "camel-loaded.glb",
-      "bytes": 1462424,
-      "sha256": "d0bb8139e7ed0d332860499442cadea6df5dde13c952b0b9c03f7badb61cdbec",
+      "bytes": 2233320,
+      "sha256": "4484dffcc7cb0dffce8fc137253d4e04ba43283a0d58c10d98773d08dc221458",
       "nodes": 40,
       "animations": [
         "Walk",
@@ -37,8 +37,8 @@
     {
       "id": "gold-bowl",
       "file": "gold-bowl.glb",
-      "bytes": 552060,
-      "sha256": "ef18f2b424e2dadedf4496a8a1fefdfa384070d0dd791c5346a6ee05019e39df",
+      "bytes": 1052604,
+      "sha256": "36512b8eea6d44e3cc628ad8f0f98c24cc93a5d450d65955711a147c337c63cf",
       "nodes": 3,
       "animations": [],
       "animationTracks": 0,
@@ -48,8 +48,8 @@
     {
       "id": "gold-basket",
       "file": "gold-basket.glb",
-      "bytes": 726512,
-      "sha256": "ee361de664c1c1d4a020cd267f845d21f9bbca0c7b1c6bf8f432b5af81652acd",
+      "bytes": 1496748,
+      "sha256": "b49c06fd3c1cd6fd9d2ac545fa9cef80dd115f5e2e5a25d2ecd7a50ee622269b",
       "nodes": 3,
       "animations": [],
       "animationTracks": 0,
@@ -70,8 +70,8 @@
     {
       "id": "treasure-chest",
       "file": "treasure-chest.glb",
-      "bytes": 655884,
-      "sha256": "021da556af5a2e3e6ad70958786db11d6a76b4ba34e8835a98d2103db7cbf731",
+      "bytes": 1532944,
+      "sha256": "d17e396c69a8afdd1764b94cef231e71a7476e37b2080350c98119760e92bfc2",
       "nodes": 6,
       "animations": [],
       "animationTracks": 0,
@@ -81,8 +81,8 @@
     {
       "id": "coin-hoard",
       "file": "coin-hoard.glb",
-      "bytes": 720032,
-      "sha256": "ddfcb702a5ef65797996eb05af9fabf70353efc34957dfef3860cd20f4a5f27d",
+      "bytes": 2133900,
+      "sha256": "16c37372b3f46840507dadcdba757fb9164dda9b2251a0a2d07068f1af08d025",
       "nodes": 3,
       "animations": [],
       "animationTracks": 0,
@@ -191,9 +191,9 @@
     {
       "id": "treasury-collection",
       "file": "treasury-collection.glb",
-      "bytes": 3563772,
-      "sha256": "dd041074784f01437e893b4669e992f682dc211aeb2578ef83c0ebb132d591a4",
-      "nodes": 30,
+      "bytes": 8696332,
+      "sha256": "57cdab60c7abba01e05fd94ac92a00ec9d60bbe1a88810fdcf761d209caa3328",
+      "nodes": 40,
       "animations": [],
       "animationTracks": 0,
       "duration": 0,
@@ -216,8 +216,8 @@
     {
       "id": "people/overhead-gold-bearer",
       "file": "people/overhead-gold-bearer.glb",
-      "bytes": 1034716,
-      "sha256": "ad5641c051f0734d852653c37552eba845db5bf2f311bb3cb4db83a77e792dd3",
+      "bytes": 1535264,
+      "sha256": "564102f6fbf0793ed0641b4e5e7649f926cd69af9fd3bf0e23127c9cf922af22",
       "nodes": 44,
       "animations": [
         "Carrying and gold distribution"
@@ -229,8 +229,8 @@
     {
       "id": "people/bowl-gold-bearer",
       "file": "people/bowl-gold-bearer.glb",
-      "bytes": 1196692,
-      "sha256": "1b9c07366053a8f00ab1b676ca4307a154218abf71b2a914b1acd6c1dcdc16a7",
+      "bytes": 1697236,
+      "sha256": "9eb43b082f8c449d650b82ae3e772755cb7c6aaa0f83ab90ff503d84e4fd0c7b",
       "nodes": 44,
       "animations": [
         "Carrying and gold distribution"
@@ -281,8 +281,8 @@
     {
       "id": "people/paired-chest-carriers",
       "file": "people/paired-chest-carriers.glb",
-      "bytes": 1442628,
-      "sha256": "56c182087f53cc9510fb6679fa30889783851606f3435af7704796c1a59b4fc7",
+      "bytes": 2319684,
+      "sha256": "f8a86f16563b52016b85043eacecacf095c196f129ae6767c36c3460b4d35a17",
       "nodes": 85,
       "animations": [
         "Carrying and gold distribution"
@@ -294,8 +294,8 @@
     {
       "id": "people/gold-handover-pair",
       "file": "people/gold-handover-pair.glb",
-      "bytes": 1356552,
-      "sha256": "cb76afb8a9881c26a7f007a6f913cd19c76f046d3efb738043bed0d664dfa9bf",
+      "bytes": 1857100,
+      "sha256": "e573beba4bdc5f463efad4dc653bc4e45656b1cf199286a48628b772c904b3ac",
       "nodes": 84,
       "animations": [
         "Carrying and gold distribution"

@@ -446,39 +446,110 @@ function box(
       (u, v) => [u * 2, v],
     );
 }
+/** Closed, bevelled coins; the raised border is geometry, without lettering. */
+function goldCoin(
+  out: CargoFace[],
+  at: V,
+  radius = 1.3,
+  lean: V = [0, 1, 0],
+  seed = 0,
+) {
+  const normal = unit(lean),
+    across = unit(cross(normal, [0, 0, 1])),
+    along = cross(across, normal),
+    point = (a: number, r: number, y: number) =>
+      add(
+        at,
+        add(
+          mul(normal, y),
+          add(mul(across, Math.sin(a) * r), mul(along, Math.cos(a) * r)),
+        ),
+      ),
+    ringAt = (r: number, y: number) =>
+      Array.from({ length: 12 }, (_, i) => point((i * TAU) / 12, r, y)),
+    bottom = ringAt(radius * 0.94, -0.5),
+    top = ringAt(radius * 0.95, 0),
+    inset = ringAt(radius * 0.74, -0.045),
+    color = ['#edbd54', '#d9a13a', '#f1cb6c', '#dfad46'][seed % 4];
+  face(out, [...bottom].reverse(), 'gold', '#a77724');
+  face(out, inset, 'gold', color);
+  for (let i = 0; i < 12; i++) {
+    const j = (i + 1) % 12;
+    face(out, [bottom[i], bottom[j], top[j], top[i]], 'gold', '#bf8c32');
+    face(out, [top[i], top[j], inset[j], inset[i]], 'gold', '#f2d17d');
+  }
+  if (seed % 7 === 0) {
+    const medallion = ringAt(radius * 0.3, 0.035);
+    face(out, medallion, 'gold', '#f5d78b');
+  }
+}
 function coins(
   out: CargoFace[],
   count: number,
   radius: number,
   y: number,
   ellipse = 1,
+  crest = 3,
+  at: V = [0, 0, 0],
 ) {
-  for (let i = 0; i < count; i++) {
-    const a = i * 2.399963,
-      r = Math.sqrt((i + 0.3) / count) * radius,
-      x = Math.sin(a) * r,
-      z = Math.cos(a) * r * ellipse,
-      h = y + Math.max(0, 1 - r / radius) * 3 + (i % 3) * 0.2;
-    const points = Array.from({ length: 13 }, (_, j): V => [
-      x + Math.sin((j * TAU) / 12) * 1.15,
-      h,
-      z + Math.cos((j * TAU) / 12) * 1.15,
-    ]);
-    face(out, points, 'gold', i % 4 ? '#d8a741' : '#e9bd62');
-    for (let j = 0; j < 12; j++)
-      face(
+  // Three overlapping strata expose real coin edges down the mound's sides.
+  // The lower strata close gaps; nothing relies on floating glitter sprites.
+  for (let layer = 0; layer < 3; layer++) {
+    const visibleCount = Math.ceil(count * [1, 0.64, 0.44][layer]);
+    for (let i = 0; i < visibleCount; i++) {
+      const a = i * 2.399963 + layer * 0.47,
+        r = Math.sqrt((i + 0.3) / visibleCount) * radius,
+        x = Math.sin(a) * r,
+        z = Math.cos(a) * r * ellipse,
+        mound = Math.max(0, 1 - (r / radius) ** 2),
+        h = y + crest * mound - layer * 0.48,
+        size = 1.22 + (i % 5) * 0.055;
+      goldCoin(
+        out,
+        add(at, [x, h, z]),
+        size,
+        [
+          (x * crest) / (radius * radius),
+          1,
+          (z * crest) / (radius * radius * ellipse * ellipse),
+        ],
+        i + layer,
+      );
+    }
+  }
+}
+function coinStacks(out: CargoFace[], at: V, count = 4) {
+  for (let stack = 0; stack < count; stack++) {
+    const x = (stack % 3) * 3.7,
+      z = Math.floor(stack / 3) * 3.7,
+      height = 4 + ((stack * 7) % 6);
+    for (let level = 0; level < height; level++)
+      goldCoin(
+        out,
+        add(at, [x + Math.sin(level * 2.1) * 0.08, 0.5 + level * 0.5, z]),
+        1.45,
+        undefined,
+        stack + level,
+      );
+  }
+}
+function rimCoins(out: CargoFace[], y: number, radius: number, ellipse = 1) {
+  for (const a of [0.2, 1.55, 4.45])
+    for (let i = 0; i < 4; i++) {
+      const angle = a + i * 0.04,
+        r = radius + (i - 1) * 0.24;
+      goldCoin(
         out,
         [
-          points[j],
-          points[j + 1],
-          add(points[j + 1], [0, -0.55, 0]),
-          add(points[j], [0, -0.55, 0]),
+          Math.sin(angle) * r,
+          y + 0.6 - i * 0.32,
+          Math.cos(angle) * r * ellipse,
         ],
-        'gold',
-        '#a97b28',
+        1.25,
+        [Math.sin(angle) * 0.36, 1, Math.cos(angle) * 0.36],
+        i,
       );
-    if (i % 4 === 0) ring(out, [x, h + 0.06, z], 0.72, 0.72, 0.08, 'gold', 12);
-  }
+    }
 }
 function vessel(out: CargoFace[], kind: 'urn' | 'ewer') {
   lathe(
@@ -612,7 +683,10 @@ function basket(out: CargoFace[], lid = false) {
       1.15,
     );
     sphere(out, [0, 26.5, 0], [1.4, 1, 1.5], 'rope', 12, 8);
-  } else coins(out, 72, 13.4, 21, 1.13);
+  } else {
+    coins(out, 145, 14.8, 22.2, 1.13, 8);
+    rimCoins(out, 22, 15.4, 1.13);
+  }
 }
 export function cargoPropFaces(id: string): CargoFace[] {
   return mesh('cargo-prop-' + id, (out) => {
@@ -650,7 +724,8 @@ export function cargoPropFaces(id: string): CargoFace[] {
           5,
         );
       }
-      coins(out, 80, 11.5, 7.4);
+      coins(out, 110, 12, 7.8, 1, 6.5);
+      rimCoins(out, 7.6, 12.7);
     } else if (id === 'gold-basket' || id === 'lidded-basket')
       basket(out, id === 'lidded-basket');
     else if (id === 'treasure-chest-body') {
@@ -670,7 +745,16 @@ export function cargoPropFaces(id: string): CargoFace[] {
         for (const z of [-12.8, 12.8])
           for (const y of [2, 10])
             sphere(out, [x, y, z], [0.3, 0.3, 0.2], 'gold', 8, 4);
-      coins(out, 100, 18, 13, 0.51);
+      coins(out, 170, 19.2, 12.5, 0.51, 7.2);
+      coinStacks(out, [-13, 12.5, 4.8], 3);
+      for (let i = 0; i < 9; i++)
+        goldCoin(
+          out,
+          [-12 + i * 3, 12.6 + (i % 2) * 0.25, 11.8],
+          1.35,
+          [0, 1, 0.28],
+          i,
+        );
       for (const x of [-21.9, 21.9])
         sweep(
           out,
@@ -691,7 +775,9 @@ export function cargoPropFaces(id: string): CargoFace[] {
         box(out, [0, 0.9, z], [44, 0.6, 1.1], 'gold', 20, 2);
       for (const x of [-14, 14]) box(out, [x, -0.8, 0], [3.5, 1.7, 2], 'gold');
     } else if (id === 'coin-hoard') {
-      coins(out, 180, 24, 1, 0.7);
+      coins(out, 240, 25, 2.1, 0.7, 7.5);
+      coinStacks(out, [-15, 0, 14], 6);
+      coinStacks(out, [16, 0, -9], 4);
       for (let i = 0; i < 9; i++)
         box(
           out,
@@ -2350,12 +2436,61 @@ export function treasuryCollection(): RigNode {
   place('lidded-basket', [50, 0, -13], 0.62);
   place('rope-coils', [-51, 0, -15], 0.7);
   place('jewelry-tray', [24, 0, -30], 0.9);
+  place('gold-basket', [63, 0, 2], 0.72, -0.2);
+  place('gold-ingots', [38, 0, 42], 0.92, -0.15);
+  place('coin-hoard', [-36, 0, 49], 0.85, 0.18);
+  place('gold-bowl', [1, 0, 50], 0.9);
+  children.push(
+    cargoNode(
+      'gold-overflow-and-counted-stacks',
+      mesh('treasury-gold-overflow', (out) => {
+        // The spill rests against the chest and slopes continuously to the floor.
+        for (let row = 0; row < 14; row++) {
+          const z = 11.2 + row * 2.1,
+            h = Math.max(0.5, 12.6 - row * 1.05),
+            halfWidth = 4.5 + row * 0.5;
+          for (let col = -2; col <= 2; col++)
+            for (let layer = 0; layer < 2; layer++)
+              goldCoin(
+                out,
+                [
+                  -25 + col * halfWidth * 0.48 + Math.sin(row * 2 + col) * 0.35,
+                  h + layer * 0.43,
+                  z + layer * 0.65,
+                ],
+                1.38,
+                h < 1.5 ? [0, 1, 0] : [0, 1, 0.25],
+                row + col + layer + 2,
+              );
+        }
+        // Coins settle flat on the floor beyond the piled spill, including its
+        // broad apron. No scatter is attached to a moving carrier or animal.
+        for (let i = 0; i < 92; i++) {
+          const a = i * 2.399963,
+            r = Math.sqrt((i + 0.5) / 92);
+          goldCoin(
+            out,
+            [
+              -14 + Math.sin(a) * 34 * r,
+              0.52 + (i % 3) * 0.025,
+              45 + Math.cos(a) * 17 * r,
+            ],
+            1.15 + (i % 3) * 0.13,
+            undefined,
+            i,
+          );
+        }
+        coinStacks(out, [10, 0, 26], 7);
+        coinStacks(out, [-58, 0, 31], 5);
+      }),
+    ),
+  );
   return cargoNode('treasury-collection', undefined, [0, 0, 0], children);
 }
 export function nativeCargoActors(frame: number): RigNode {
   const left = treasuryCollection();
   left.name = 'foreground-treasury';
-  left.position = [-200, 0, 322];
+  left.position = [-200, 0, 310];
   left.scale = [0.8, 0.8, 0.65];
   const right = cargoNode(
     'travel-equipment',

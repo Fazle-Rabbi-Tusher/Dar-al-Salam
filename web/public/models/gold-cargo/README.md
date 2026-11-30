@@ -23,11 +23,19 @@ arched palanquin, domed roof and a gold standard. People, horse, camel and
 materials have more natural anatomy, cloth volume and fine pixel detail.
 The current Mansa Musa likeness, costume and draft status are preserved.
 
+The gold-overflow edition adds heaped coins above the basket, bowl and chest
+rims, closed bevelled coin edges and plain raised borders, counted stacks,
+extra ingots and full baskets. A wide treasury spill slopes from the open
+chest to loose coins on the floor. The ground spill stays with the stationary
+treasury; carried loads and the approved elephant design remain supported.
+
 `gold-cargo-animation.mp4` records the actual models. `sprites/` contains
 transparent rendered directions; `gold-cargo-scene.png` shows the complete
-scene and `elephant-reference-match.png` shows the revised elephant. Both
-animals have full twenty-second Walk/Rest clips. The complete scene depicts a
-giving stop; individual people retain their own carrying and giving motions.
+scene and `elephant-reference-match.png` shows the revised elephant.
+`gold-overflow-detail.png` shows the treasury and its larger coin spill.
+Both animals have full twenty-second Walk/Rest clips. The complete scene
+depicts a giving stop; individual people retain their own carrying and giving
+motions.
 
 `GoldCargoComponent.js` exports `createGoldCargo({ variant, mode })` with
 `object3D`, `setFrame`, `setMode` and `dispose`. `manifest.json` records model
