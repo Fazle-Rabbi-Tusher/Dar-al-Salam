@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import {
+  STOPS,
+  STAY,
   CARAVAN,
   caravanActors,
   caravanState,
@@ -34,7 +36,8 @@ describe('articulated Mansa Musa and his procession', () => {
       expect(forbiddenName(name, rules)).toBe(true);
     expect(c.panelApproved).toBe(false);
     expect(c.bio?.en).toBe('PLACEHOLDER — to be researched');
-    expect(c.nativeModel).toBe('mali-ruler');
+    // A pixel-art sprite in the desert now, not the native rig (2026-11).
+    expect(c.nativeModel).toBeUndefined();
     expect(
       scriptErrors(c, roomSchema.parse(json('rooms/mosque-garden.tmj'))),
     ).toEqual([]);
@@ -65,8 +68,8 @@ describe('articulated Mansa Musa and his procession', () => {
     ).toHaveLength(CARAVAN.camels);
   }, 15000);
   it('transfers one coin at actual hand contact, with no ownership jump', () => {
-    for (const [index, start] of [0, 64, 128].entries()) {
-      const t = start + 12,
+    for (const [index, start] of STOPS.entries()) {
+      const t = start + STAY / 2,
         pose = rigMatrices(caravanActors(t)),
         find = (suffix: string) =>
           [...pose].find(([key]) => key.endsWith(suffix))![1].matrix;
@@ -77,7 +80,7 @@ describe('articulated Mansa Musa and his procession', () => {
         contact = handoverState(t, index).contact;
       giver.forEach((v, i) => expect(v).toBeCloseTo(contact[i], 5));
       receiver.forEach((v, i) => expect(v).toBeCloseTo(contact[i], 5));
-      const switchAt = start + 24 * 0.53,
+      const switchAt = start + STAY * 0.53,
         before = rigMatrices(caravanActors(switchAt - 0.0001)),
         after = rigMatrices(caravanActors(switchAt + 0.0001)),
         key = `/mali-gold-caravan/gift-coin-${index + 1}`;
@@ -103,7 +106,8 @@ describe('articulated Mansa Musa and his procession', () => {
         /^(guard-|pack-camel-|mansa-musa$)/.test(n.name),
       )) {
         expect(Math.abs(n.position[0])).toBeLessThan(390);
-        expect(n.position[2]).toBeGreaterThan(-250);
+        // The roam's northern leg runs to about z = −230 (guards ±26 beside it).
+        expect(n.position[2]).toBeGreaterThan(-260);
         expect(n.position[2]).toBeLessThan(100);
         for (const x of [-270, 0, 270])
           expect(

@@ -1,5 +1,38 @@
 # Mansa Musa and the gold caravan
 
+> **In the world now (owner's request, 2026-11): pixel-art sprites in the desert.**
+> The owner asked for Mansa Musa's caravan to match the world's other art and
+> to stand on the desert. `tools/prepare-caravan-sprites.ts` renders the same
+> articulated rig, tick by tick and one actor at a time, in the world's 2:1
+> isometric view at three sprite pixels per world pixel (`tools/caravan/render.html`).
+> Since 2026-11-26 it is lit realistically for the desert: a warm sun, a sky and
+> sand fill, gold and cloth materials, sand dust on hems and hooves, and soft
+> shadows that each figure casts on the sand. Renders are supersampled 2×, the
+> full colour range is kept, and the camels and elephant are drawn at the
+> world's scale (DECISIONS item 79).
+> It is drawn at 0.8 of the rig's own scale so it matches the town (DECISIONS
+> item 81), and it roams the desert: after the three handovers on the market
+> lane the procession walks a loop beside the oasis, the four gold-bearer
+> groups loop over the north-west dunes, the south-west sand, the middle of
+> Massawa and its eastern edge, and the elephant circles the far south-west. Bearers,
+> camels and the ruler drop small piles of gold coins as they pass, which fall,
+> bounce and twinkle on the sand before they are gathered (DECISIONS item 80).
+>
+> - **Strips:** each design keeps a small set of its most different poses.
+>   Guards of one colour share theirs, and so do the pack camels. The build outlines them like every strip.
+> - **Timing:** every figure plays its strip one pose per tick (`tempo: 1`, a 240-step `sequence`).
+>   It steps to its sampled place on the route each tick, so gaits, turns and gold handovers keep the rig's timing.
+> - **Placement:** the caravan walks the open desert west of Massawa (`CARAVAN` in `royal-caravan.ts`).
+>   Its stalls, treasury and travel equipment are planted there with the desert pieces.
+>   The fortress, the dead tree and the Bedouin camp (with its three camels) made way for it.
+> - **What changed in the world:** the native rig is no longer placed in the world, and there is no sand plot.
+>   The GLB exports, the viewer and the components below are unchanged.
+>
+> The camels are real dromedaries now, loaded with coin, gold bars and gold
+> regalia, and gold lies everywhere: piles drop and twinkle where people pass,
+> showers scatter at the handovers, and glinting stashes of chests, hoards and
+> urns stand in each group's loop (DECISIONS item 82).
+
 The world now contains an articulated 3D Mansa Musa leading a mounted procession
 through three gold distribution stops. The **Mansa Musa** shortcut frames its
 sandy market route outside the Peace Quarter. Clicking the ruler opens his

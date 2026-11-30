@@ -87,6 +87,35 @@ extracted from an attached document. New explicit owner instructions override th
   brocade references mapped onto curved meshes. Preserve exact-name checks and
   draft review status. See `docs/mansa-musa-3d-caravan.md` and the reusable GLBs,
   local viewer and component in `web/public/models/mali-caravan/`.
+- **No NPCs (21 November 2026):** the owner asked to remove all NPCs. The
+  world has no anonymous people: no supporting cast, laboratory staff, talk
+  listeners or caravan guide. Every person is a named character card; animals
+  and vehicles may stay. This supersedes the sparse-supporting-cast preference
+  above. Do not add anonymous people again unless the owner asks.
+  Exception (25 November 2026): the owner chose to keep Mansa Musa's caravan
+  people (guards, gold carriers, recipients) when bringing the caravan in.
+- **Caravan realism in the desert (26 November 2026):** the owner asked for
+  Mansa Musa's in-world caravan to look ultra realistic and blend with the
+  desert. Light it like the desert (warm sun from the world's upper left, sky
+  and sand fill, real gold reflections), keep smooth shading and the full
+  colour range, give every figure a soft cast shadow on the sand and sand dust
+  at its feet, and keep animals at the world's scale beside 1.75 m people.
+  See DECISIONS item 79.
+- **Roaming caravan and dropped gold (26 November 2026):** the owner wants the
+  caravan to look very realistic in 3D pixel art, blend smoothly into the world,
+  roam around the desert, donate shining gold and drop shining, blinking gold
+  wherever its people pass. Keep the routes wide and realistic in pace on the
+  240-tick loop, and keep the coin drops falling, glinting and vanishing on
+  the shared clock. See DECISIONS item 80.
+- **Caravan scale and spread (26 November 2026):** the owner found the caravan
+  too big for its surroundings and wants it roaming the whole desert city. Keep
+  its people about as tall as the named characters (rig scale 0.8) and spread
+  its groups over different parts of the desert and town. See DECISIONS item 81.
+- **Real camels and lots of gold (30 November 2026):** the owner found the
+  caravan's camels odd and wants real-life camels in 3D pixel art, with tons
+  more gold: coins, bars and golden elements everywhere. Keep camels
+  anatomically right (hump, S-neck, padded feet) and keep gold shining and
+  twinkling on the shared clock. See DECISIONS item 82.
 - **File limit:** every downloadable ZIP is strictly below 30,000,000 bytes.
 - **Final Mansa Musa surface direction (25 November 2026):** the owner selected
   the white/red/gold reference sheet and clarified that the final result must
