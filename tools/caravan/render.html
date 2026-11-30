@@ -178,6 +178,9 @@
       .multiplyScalar(1000);
     cam.lookAt(0, 0, 0);
     cam.updateMatrixWorld(true);
+    // Matrices are set by hand (pose, shoot): the scene must not recompute
+    // matrixWorld from them, or the sprite's scale would be lost.
+    scene.matrixWorldAutoUpdate = false;
     const v = new T.Vector3(),
       K = meta.density, // sprite px per model unit (1 unit = 1 world px)
       poses = [],

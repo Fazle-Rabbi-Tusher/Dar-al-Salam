@@ -132,7 +132,7 @@ describe("Mansa Musa's caravan as realistic sprites roaming the desert", () => {
   });
   it('drops shining gold where it walks: coins fall, glint, then are gathered', () => {
     const drops = cast.filter((c) => c.id.startsWith('caravan-gold-drop-'));
-    expect(drops.length).toBeGreaterThanOrEqual(15);
+    expect(drops.length).toBeGreaterThanOrEqual(80);
     const walkers = cast.filter((c) => !c.id.startsWith('caravan-gold-drop-'));
     for (const d of drops) {
       expect(d.kind).toBe('ball');
@@ -148,7 +148,7 @@ describe("Mansa Musa's caravan as realistic sprites roaming the desert", () => {
           ),
         ),
       );
-      expect(near, d.id).toBeLessThan(1.5);
+      expect(near, d.id).toBeLessThan(2);
       const meta = json(`art/sprites/anim/${d.id}__ball_still_SE.json`);
       expect(meta.outline).toBe(false);
       const seq: number[] = meta.sequence;
@@ -164,7 +164,27 @@ describe("Mansa Musa's caravan as realistic sprites roaming the desert", () => {
         (d) =>
           json(`art/sprites/anim/${d.id}__ball_still_SE.json`).sequence[t] > 0,
       );
-      expect(shown.length, `tick ${t}`).toBeGreaterThanOrEqual(5);
+      expect(shown.length, `tick ${t}`).toBeGreaterThanOrEqual(25);
     }
+  });
+  it('leaves glinting stashes of gold in the heart of every roaming group', () => {
+    const stashes = cast.filter((c) => c.id.startsWith('caravan-gold-stash-'));
+    expect(stashes.length).toBeGreaterThanOrEqual(12);
+    for (const st of stashes) {
+      expect(st.kind).toBe('ball');
+      const meta = json(`art/sprites/anim/${st.id}__ball_still_SE.json`);
+      expect(meta.outline).toBe(false);
+      const seq: number[] = meta.sequence;
+      // Always there, resting (0) and twinkling (1, 2).
+      expect(seq).toContain(0);
+      expect(seq).toContain(1);
+      expect(seq).toContain(2);
+    }
+    // Spread across the desert, not piled in one corner.
+    const at = stashes.map((c) => c.script[0].at!);
+    const span = (i: number) =>
+      Math.max(...at.map((p) => p[i])) - Math.min(...at.map((p) => p[i]));
+    expect(span(0)).toBeGreaterThan(40);
+    expect(span(1)).toBeGreaterThan(40);
   });
 });

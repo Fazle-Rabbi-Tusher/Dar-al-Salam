@@ -111,6 +111,11 @@ extracted from an attached document. New explicit owner instructions override th
   too big for its surroundings and wants it roaming the whole desert city. Keep
   its people about as tall as the named characters (rig scale 0.8) and spread
   its groups over different parts of the desert and town. See DECISIONS item 81.
+- **Real camels and lots of gold (30 November 2026):** the owner found the
+  caravan's camels odd and wants real-life camels in 3D pixel art, with tons
+  more gold: coins, bars and golden elements everywhere. Keep camels
+  anatomically right (hump, S-neck, padded feet) and keep gold shining and
+  twinkling on the shared clock. See DECISIONS item 82.
 - **File limit:** every downloadable ZIP is strictly below 30,000,000 bytes.
 - **Final Mansa Musa surface direction (25 November 2026):** the owner selected
   the white/red/gold reference sheet and clarified that the final result must

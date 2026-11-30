@@ -69,7 +69,7 @@ test('the caravan roams the desert as realistic sprites, drops gold, pauses and 
   expect(first.mode).toBeUndefined();
   expect(first.cast).toBeGreaterThan(25);
   expect(first.visible).toEqual([true, true, true]);
-  expect(first.drops).toBeGreaterThanOrEqual(15);
+  expect(first.drops).toBeGreaterThanOrEqual(80);
   expect(first.dropPoses.length).toBeGreaterThan(0);
   await page.getByLabel('Resume animation', { exact: true }).click();
   await expect

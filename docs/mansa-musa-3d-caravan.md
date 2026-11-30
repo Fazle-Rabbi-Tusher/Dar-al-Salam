@@ -27,6 +27,11 @@
 >   The fortress, the dead tree and the Bedouin camp (with its three camels) made way for it.
 > - **What changed in the world:** the native rig is no longer placed in the world, and there is no sand plot.
 >   The GLB exports, the viewer and the components below are unchanged.
+>
+> The camels are real dromedaries now, loaded with coin, gold bars and gold
+> regalia, and gold lies everywhere: piles drop and twinkle where people pass,
+> showers scatter at the handovers, and glinting stashes of chests, hoards and
+> urns stand in each group's loop (DECISIONS item 82).
 
 The world now contains an articulated 3D Mansa Musa leading a mounted procession
 through three gold distribution stops. The **Mansa Musa** shortcut frames its

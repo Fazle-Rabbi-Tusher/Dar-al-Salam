@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -6,10 +7,15 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 import {
   CARAVAN,
+  STAY,
+  STOPS,
   caravanActors,
   caravanModel,
+  flattenRig,
   rigMatrices,
+  yaw,
 } from '../packages/shared/royal-caravan';
+import { cargoPropRig, type CargoProp } from '../packages/shared/gold-cargo';
 import { TILE_SIDE } from '../packages/shared/planet';
 import { MODEL_SCALE } from '../packages/shared/caravan-scale';
 import type { Face3 } from '../packages/shared/infrastructure';
@@ -78,7 +84,7 @@ const shadowOf = (p: number[]) => {
  */
 const SCALE = (a: string) =>
   MODEL_SCALE *
-  (a.startsWith('pack-camel') ? 0.7 : a.includes('elephant') ? 0.88 : 1);
+  (a.startsWith('pack-camel') ? 0.85 : a.includes('elephant') ? 0.88 : 1);
 const tileOf = (x: number, z: number): [number, number] => [
   +(CARAVAN.center[0] + (x * MODEL_SCALE) / TILE_SIDE).toFixed(3),
   +(CARAVAN.center[1] + (z * MODEL_SCALE) / TILE_SIDE).toFixed(3),
@@ -426,20 +432,55 @@ const decode = async (url: string, W: number, H: number): Promise<Raw> => {
 // Renders are cached in the work folder: a rerun only redoes the merging.
 const cache = (a: string, t: number) => `${tmp}/shots/${a}/${t}.png`;
 for (const a of actors) fs.mkdirSync(`${tmp}/shots/${a}`, { recursive: true });
-const cacheKey = JSON.stringify(['realistic-5-scaled', SS, [...frames]]);
-const cached =
-  fs.existsSync(`${tmp}/shots/key.json`) &&
-  fs.readFileSync(`${tmp}/shots/key.json`, 'utf8') === cacheKey &&
-  actors.every((a) => fs.existsSync(cache(a, TICKS - 1)));
+/**
+ * Each actor's renders are cached under a key of its art version, the
+ * sampling, its frame, scale and route: a rerun only redoes the actors whose
+ * art or route changed. Bump an actor's version here when its rig changes.
+ */
+const ART = (a: string) => (a.startsWith('pack-camel') ? 'camel-5' : 'v6');
+const actorKey = (a: string) =>
+  JSON.stringify([
+    ART(a),
+    SS,
+    frames.get(a),
+    SCALE(a),
+    crypto
+      .createHash('sha1')
+      .update(
+        JSON.stringify([
+          ticks.map((t) => t.roots[a]),
+          ticks.map((t) => t.tight[a]),
+          ticks.map((t) => t.members[a].length),
+        ]),
+      )
+      .digest('hex'),
+  ]);
+const fresh = new Map(
+  actors.map((a) => [
+    a,
+    fs.existsSync(cache(a, TICKS - 1)) &&
+      fs.existsSync(`${tmp}/shots/${a}/key.json`) &&
+      fs.readFileSync(`${tmp}/shots/${a}/key.json`, 'utf8') === actorKey(a),
+  ]),
+);
+console.log(
+  `Renders to redo: ${actors.filter((a) => !fresh.get(a)).length} of ${actors.length} actors.`,
+);
 for (const [t, tick] of ticks.entries()) {
-  if (!cached)
+  // CARAVAN_PREVIEW_TICK=n: preview that tick instead of tick 0.
+  if (
+    process.env.CARAVAN_PREVIEW &&
+    t !== +(process.env.CARAVAN_PREVIEW_TICK ?? 0)
+  )
+    continue;
+  if (actors.some((a) => !fresh.get(a)))
     await page.evaluate(
       (b64) => (window as unknown as { pose(s: string): void }).pose(b64),
       tick.matrices,
     );
   for (const a of actors) {
     const f = frames.get(a)!;
-    if (cached) {
+    if (fresh.get(a)) {
       const { data } = await sharp(cache(a, t))
         .ensureAlpha()
         .raw()
@@ -481,7 +522,7 @@ for (const [t, tick] of ticks.entries()) {
       .toFile(cache(a, t));
     shots.get(a)!.push(raw);
   }
-  if (t % 40 === 0) console.log(`tick ${t}${cached ? ' (cached)' : ''}`);
+  if (t % 40 === 0) console.log(`tick ${t}`);
   // CARAVAN_PREVIEW=1: tick 0 only, every figure on sand, then stop.
   if (process.env.CARAVAN_PREVIEW) {
     const list = actors.map((a) => ({ a, img: shots.get(a)![0] })),
@@ -516,7 +557,8 @@ for (const [t, tick] of ticks.entries()) {
     process.exit(0);
   }
 }
-fs.writeFileSync(`${tmp}/shots/key.json`, cacheKey);
+for (const a of actors)
+  fs.writeFileSync(`${tmp}/shots/${a}/key.json`, actorKey(a));
 
 /* ── Dropped gold: coins falling where the caravan passes, then glinting ── */
 /*
@@ -532,18 +574,26 @@ fs.writeFileSync(`${tmp}/shots/key.json`, cacheKey);
 const LIFE = 96;
 const DROPPERS: Record<
   string,
-  { period: number; offset: number; height: number }
+  { period: number; offset: number; height: number; rich?: boolean }
 > = {
-  'overhead-gold-bearer': { period: 34, offset: 5, height: 78 },
-  'bowl-gold-bearer': { period: 30, offset: 17, height: 52 },
-  'chest-porter-rust': { period: 38, offset: 9, height: 44 },
-  'mansa-musa': { period: 26, offset: 3, height: 68 },
-  'pack-camel-1': { period: 44, offset: 11, height: 46 },
-  'pack-camel-2': { period: 44, offset: 33, height: 46 },
-  'pack-camel-3': { period: 44, offset: 22, height: 46 },
-  'pack-camel-4': { period: 44, offset: 0, height: 46 },
+  'overhead-gold-bearer': { period: 22, offset: 5, height: 78 },
+  'bowl-gold-bearer': { period: 20, offset: 17, height: 52 },
+  'chest-porter-rust': { period: 24, offset: 9, height: 44 },
+  'chest-porter-indigo': { period: 24, offset: 21, height: 44 },
+  'banner-attendant': { period: 28, offset: 13, height: 60 },
+  'mansa-musa': { period: 16, offset: 3, height: 68 },
+  'pack-camel-1': { period: 20, offset: 11, height: 50, rich: true },
+  'pack-camel-2': { period: 20, offset: 1, height: 50, rich: true },
+  'pack-camel-3': { period: 20, offset: 16, height: 50, rich: true },
+  'pack-camel-4': { period: 20, offset: 6, height: 50, rich: true },
 };
-type Drop = { tick: number; at: number[]; height: number; variant: number };
+type Drop = {
+  tick: number;
+  at: number[];
+  height: number;
+  variant: number;
+  rich: boolean;
+};
 const drops: Drop[] = [];
 for (const [a, d] of Object.entries(DROPPERS)) {
   if (!actors.includes(a)) throw Error(`No dropper ${a}`);
@@ -566,9 +616,24 @@ for (const [a, d] of Object.entries(DROPPERS)) {
       ],
       height: d.height * SCALE(a),
       variant: drops.length % 4,
+      rich: Boolean(d.rich),
     });
   }
 }
+// Coin showers at the three handovers: the ruler's gift scatters round the
+// recipient's feet as the gold changes hands.
+for (const [i, start] of STOPS.entries())
+  for (let k = 0; k < 7; k++) {
+    const t = start + 2 + Math.floor((k * (STAY - 2)) / 7),
+      r = ticks[t].roots[`recipient-${i + 1}`];
+    drops.push({
+      tick: t,
+      at: [r[0] + (k % 2 ? 1 : -1) * (7 + 4 * k), 0, r[2] + 10 + 9 * (k % 3)],
+      height: 62 * MODEL_SCALE,
+      variant: (i + k) % 4,
+      rich: k % 3 === 0,
+    });
+  }
 /** Small 4×4 column-major matrices for the coins. */
 const mat = {
   mul(a: number[], b: number[]) {
@@ -686,10 +751,14 @@ const DW = 180,
   DH = 300,
   DFX = 70,
   DFY = 280;
-/** Renders one pile state to a frame (foot at DFX, DFY). */
-async function shootPile(variant: number, fall: number, spin: number) {
-  const root = [0, 0, 0],
-    m = pile(root, variant, fall, spin);
+/** Renders one pile state to a frame (foot at DFX, DFY), the coins at `at`. */
+async function shootPile(
+  variant: number,
+  fall: number,
+  spin: number,
+  at: number[] = [0, 0, 0],
+) {
+  const m = pile(at, variant, fall, spin);
   for (const [i, j] of coinJoints.entries())
     await page.evaluate(
       ([index, matrix]) =>
@@ -701,63 +770,105 @@ async function shootPile(variant: number, fall: number, spin: number) {
     );
   const url = (await page.evaluate(
     (arg) => (window as unknown as { shoot(a: unknown): string }).shoot(arg),
-    { joints: coinJoints, root, W: DW, H: DH, fx: DFX, fy: DFY, ss: SS },
+    {
+      joints: coinJoints,
+      root: [0, 0, 0],
+      W: DW,
+      H: DH,
+      fx: DFX,
+      fy: DFY,
+      ss: SS,
+    },
   )) as string;
   return decode(url, DW, DH);
 }
-/** A four-pointed glint on the pile's brightest pixel. */
-function glint(img: Raw, size: number) {
-  const out = { ...img, data: Buffer.from(img.data) };
-  let best = -1,
-    bx = DFX,
-    by = DFY;
-  for (let y = 0; y < DH; y++)
-    for (let x = 0; x < DW; x++) {
-      const i = (y * DW + x) * 4;
-      if (out.data[i + 3] < 255) continue;
-      const l = out.data[i] + out.data[i + 1] + out.data[i + 2];
-      if (l > best) {
-        best = l;
-        bx = x;
-        by = y;
-      }
+/** `top` drawn over `base` wherever it is solid or shadow. */
+function over(base: Raw, top: Raw): Raw {
+  const out = { ...base, data: Buffer.from(base.data) };
+  for (let i = 0; i < out.data.length; i += 4)
+    if (top.data[i + 3] >= 112 || (top.data[i + 3] && !out.data[i + 3]))
+      top.data.copy(out.data, i, i, i + 4);
+  return out;
+}
+/** A heap of nine coins: three piles, the nearest drawn last. */
+async function shootHeap(variant: number, fall: number, spin: number) {
+  const spots = [
+    [0, 0],
+    [9, -6],
+    [-8, 7],
+  ].sort((a, b) => a[0] + a[1] - (b[0] + b[1]));
+  let img = await shootPile(variant, fall, spin, [spots[0][0], 0, spots[0][1]]);
+  for (const [k, [x, z]] of spots.slice(1).entries())
+    img = over(
+      img,
+      await shootPile((variant + k + 1) % 4, fall, spin * 0.9, [x, 0, z]),
+    );
+  return img;
+}
+/** Four-pointed glints on the brightest, well-separated spots of a pile. */
+function glint(img: Raw, size: number, count = 1) {
+  const out = { ...img, data: Buffer.from(img.data) },
+    W = img.W,
+    H = img.H,
+    spots: [number, number, number][] = [];
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      if (img.data[i + 3] < 255) continue;
+      spots.push([x, y, img.data[i] + img.data[i + 1] + img.data[i + 2]]);
     }
+  spots.sort((a, b) => b[2] - a[2]);
+  const picked: [number, number][] = [];
+  for (const [x, y] of spots) {
+    if (picked.length >= count) break;
+    if (picked.every(([px, py]) => Math.hypot(px - x, py - y) > 18))
+      picked.push([x, y]);
+  }
+  if (!picked.length) picked.push([Math.floor(W / 2), Math.floor(H / 2)]);
   const put = (x: number, y: number, c: number[]) => {
-    if (x < 0 || y < 0 || x >= DW || y >= DH) return;
-    out.data.set([...c, 255], (y * DW + x) * 4);
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    out.data.set([...c, 255], (y * W + x) * 4);
   };
   const core = [255, 255, 246],
     warm = [255, 240, 170],
     gold = [247, 206, 92];
-  for (let k = -size; k <= size; k++) {
-    const c = Math.abs(k) <= 1 ? core : Math.abs(k) <= size / 2 ? warm : gold;
-    put(bx + k, by, c);
-    put(bx, by + k, c);
+  for (const [bx, by] of picked) {
+    for (let k = -size; k <= size; k++) {
+      const c = Math.abs(k) <= 1 ? core : Math.abs(k) <= size / 2 ? warm : gold;
+      put(bx + k, by, c);
+      put(bx, by + k, c);
+    }
+    if (size >= 4)
+      for (const [dx, dy] of [
+        [1, 1],
+        [-1, 1],
+        [1, -1],
+        [-1, -1],
+      ])
+        put(bx + dx, by + dy, warm);
   }
-  if (size >= 4)
-    for (const [dx, dy] of [
-      [1, 1],
-      [-1, 1],
-      [1, -1],
-      [-1, -1],
-    ])
-      put(bx + dx, by + dy, warm);
   return out;
 }
 const empty: Raw = { data: Buffer.alloc(DW * DH * 4), W: DW, H: DH };
-/** Frames per (variant, height): fall ×4, bounce, rest, small and big glint. */
+/** One pile's frames are shared by every drop of its kind (height rounded). */
+const pileKey = (d: Drop) =>
+  `${d.variant}-${Math.max(12, Math.round(d.height / 12) * 12)}-${d.rich ? 'heap' : 'pile'}`;
+/** Frames per pile: fall ×4, bounce, rest, small and big glint. */
 const pileFrames = new Map<string, Raw[]>();
 for (const d of drops) {
-  const key = `${d.variant}-${Math.round(d.height)}`;
+  const key = pileKey(d);
   if (pileFrames.has(key)) continue;
-  const frames: Raw[] = [];
+  const height = +key.split('-')[1],
+    shoot = d.rich ? shootHeap : shootPile,
+    frames: Raw[] = [];
   for (let k = 0; k < 4; k++)
     frames.push(
-      await shootPile(d.variant, d.height * (1 - (k / 4) ** 2), (4 - k) * 0.9),
+      await shoot(d.variant, height * (1 - (k / 4) ** 2), (4 - k) * 0.9),
     );
-  frames.push(await shootPile(d.variant, 3, 0.25));
-  const rest = await shootPile(d.variant, 0, 0);
-  frames.push(rest, glint(rest, 3), glint(rest, 6));
+  frames.push(await shoot(d.variant, 3, 0.25));
+  const rest = await shoot(d.variant, 0, 0),
+    n = d.rich ? 3 : 1;
+  frames.push(rest, glint(rest, 3, n), glint(rest, 6, n));
   pileFrames.set(key, frames);
 }
 console.log(`Gold drops: ${drops.length}, ${pileFrames.size} piles.`);
@@ -1002,46 +1113,39 @@ function ROLE(a: string) {
     return 'A townsperson receiving a share of the gold';
   return 'A bearer of the caravan’s gold';
 }
-// The dropped gold: one small figure per drop, all sharing the pile frames.
-for (const [n, d] of drops.entries()) {
-  const frames = [
-      empty,
-      ...pileFrames.get(`${d.variant}-${Math.round(d.height)}`)!,
-    ],
-    // 0 empty; 1–4 falling; 5 bounce; 6 rest; 7 small glint; 8 big glint.
-    sequence = Array.from({ length: TICKS }, (_, t) => {
-      const age = (t - d.tick + TICKS) % TICKS;
-      if (age >= LIFE) return 0;
-      if (age < 4) return 1 + age;
-      if (age === 4) return 5;
-      if (age === LIFE - 3) return 8; // a last flash, then gone
-      if (age >= LIFE - 2) return age === LIFE - 2 ? 7 : 0;
-      const twinkle = (age + n * 5) % 13;
-      return twinkle === 0 ? 7 : twinkle === 1 ? 8 : twinkle === 2 ? 7 : 6;
-    });
-  const id = `caravan-gold-drop-${n + 1}`,
-    strip = await sharp({
-      create: {
-        width: DW * frames.length,
-        height: DH,
-        channels: 4,
-        background: { r: 0, g: 0, b: 0, alpha: 0 },
-      },
-    })
-      .composite(
-        frames.map((r, i) => ({
-          input: r.data,
-          raw: { width: DW, height: DH, channels: 4 as const },
-          left: i * DW,
-          top: 0,
-        })),
-      )
-      .png({ compressionLevel: 9 })
-      .toBuffer();
+/** One baked small thing on the sand (dropped gold, a stash): a ball-kind figure with its own strip. */
+async function ballEntity(
+  id: string,
+  frames: Raw[],
+  W: number,
+  H: number,
+  foot: number[],
+  sequence: number[],
+  tile: [number, number],
+  role: string,
+) {
+  const strip = await sharp({
+    create: {
+      width: W * frames.length,
+      height: H,
+      channels: 4,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    },
+  })
+    .composite(
+      frames.map((r, i) => ({
+        input: r.data,
+        raw: { width: W, height: H, channels: 4 as const },
+        left: i * W,
+        top: 0,
+      })),
+    )
+    .png({ compressionLevel: 9 })
+    .toBuffer();
   const meta =
     JSON.stringify({
-      frame: [DW, DH],
-      foot: [DFX, DFY],
+      frame: [W, H],
+      foot,
       density: D,
       tempo: 1,
       outline: false,
@@ -1073,21 +1177,36 @@ for (const [n, d] of drops.entries()) {
     },
     loop: TICKS,
     script: [
-      {
-        from: 0,
-        to: TICKS,
-        action: 'ball_still',
-        at: tileOf(d.at[0], d.at[2]),
-        facing: 'SE',
-      },
+      { from: 0, to: TICKS, action: 'ball_still', at: tile, facing: 'SE' },
     ],
-    role: 'Gold the caravan let fall on the sand, glinting until someone gathers it',
+    role,
   });
 }
-fs.writeFileSync(
-  'content/ambient/caravan.json',
-  JSON.stringify(ambient, null, 2) + '\n',
-);
+// The dropped gold: one small figure per drop, all sharing the pile frames.
+for (const [n, d] of drops.entries()) {
+  const frames = [empty, ...pileFrames.get(pileKey(d))!],
+    // 0 empty; 1–4 falling; 5 bounce; 6 rest; 7 small glint; 8 big glint.
+    sequence = Array.from({ length: TICKS }, (_, t) => {
+      const age = (t - d.tick + TICKS) % TICKS;
+      if (age >= LIFE) return 0;
+      if (age < 4) return 1 + age;
+      if (age === 4) return 5;
+      if (age === LIFE - 3) return 8; // a last flash, then gone
+      if (age >= LIFE - 2) return age === LIFE - 2 ? 7 : 0;
+      const twinkle = (age + n * 5) % 13;
+      return twinkle === 0 ? 7 : twinkle === 1 ? 8 : twinkle === 2 ? 7 : 6;
+    });
+  await ballEntity(
+    `caravan-gold-drop-${n + 1}`,
+    frames,
+    DW,
+    DH,
+    [DFX, DFY],
+    sequence,
+    tileOf(d.at[0], d.at[2]),
+    'Gold the caravan let fall on the sand, glinting until someone gathers it',
+  );
+}
 
 /* ── Still pieces: supplied sprites (stalls, treasury, equipment) ── */
 const index = JSON.parse(fs.readFileSync('art/supplied/index.json', 'utf8'));
@@ -1113,7 +1232,29 @@ for (const a of still) {
   const { fx, fy } = frames.get(a)!;
   await plant(`caravan-${a}`, shots.get(a)![0], [fx, fy], ticks[0].roots[a]);
 }
-// The stalls: rendered with the same page, from their own faces.
+// The stalls and the gold stashes: rendered with the same page, from their own faces.
+/** Gold left glinting in the sun at the heart of each group's roam. */
+const STASHES: {
+  prop: CargoProp;
+  tile: [number, number];
+  size: number;
+  yaw: number;
+}[] = [
+  { prop: 'treasure-chest', tile: [-31, 96.5], size: 1.5, yaw: 0.3 },
+  { prop: 'coin-hoard', tile: [-41, 96.5], size: 1.5, yaw: 0 },
+  { prop: 'gold-ingots', tile: [-40, 76], size: 1.6, yaw: 0.5 },
+  { prop: 'gold-urn', tile: [-32, 123], size: 1.4, yaw: 0 },
+  { prop: 'treasure-chest', tile: [-17, 111], size: 1.5, yaw: -0.4 },
+  { prop: 'coin-hoard', tile: [6, 118], size: 1.5, yaw: 0.2 },
+  { prop: 'gold-ewer', tile: [-31, 132], size: 1.4, yaw: 0 },
+  { prop: 'gold-basket', tile: [-44, 110], size: 1.3, yaw: 0 },
+  { prop: 'jewelry-tray', tile: [-23, 109], size: 1.5, yaw: 0.3 },
+  { prop: 'gold-ingots', tile: [-36, 113], size: 1.6, yaw: -0.3 },
+  { prop: 'coin-hoard', tile: [-14, 100], size: 1.5, yaw: 0.8 },
+  { prop: 'treasure-chest', tile: [-28, 86], size: 1.5, yaw: 0.6 },
+  { prop: 'gold-urn', tile: [-12, 86], size: 1.4, yaw: 0 },
+  { prop: 'gold-pouches', tile: [-22, 120], size: 1.6, yaw: 0.2 },
+];
 {
   const b2 = await chromium.launch({
     ...(process.env.CHROMIUM_PATH
@@ -1125,8 +1266,9 @@ for (const a of still) {
       '--use-angle=swiftshader',
     ],
   });
-  for (const part of stallParts) {
-    const t = triangles(part.faces as never);
+  /** Renders loose faces (a stall, a stash) alone on the sand, as the figures are. */
+  async function renderPart(faces: Face3[], at: number[], scale: number) {
+    const t = triangles(faces as never);
     const data = [t.pos, t.nor, t.col, t.fin].map((a) => new Float32Array(a));
     let off = 0;
     const entry = {
@@ -1150,17 +1292,17 @@ for (const a of still) {
     roots.data = `${tmp}/stall/data`;
     let lo = [Infinity, Infinity],
       hi = [-Infinity, -Infinity];
-    const r = screen(part.at);
-    for (const f of part.faces)
+    const r = screen(at);
+    for (const f of faces)
       for (const p of f.points.flatMap((q) => [q, shadowOf(q)])) {
         const s = screen(p);
         lo = [
-          Math.min(lo[0], (s[0] - r[0]) * MODEL_SCALE),
-          Math.min(lo[1], (s[1] - r[1]) * MODEL_SCALE),
+          Math.min(lo[0], (s[0] - r[0]) * scale),
+          Math.min(lo[1], (s[1] - r[1]) * scale),
         ];
         hi = [
-          Math.max(hi[0], (s[0] - r[0]) * MODEL_SCALE),
-          Math.max(hi[1], (s[1] - r[1]) * MODEL_SCALE),
+          Math.max(hi[0], (s[0] - r[0]) * scale),
+          Math.max(hi[1], (s[1] - r[1]) * scale),
         ];
       }
     const fx = Math.ceil(-lo[0]) + 3,
@@ -1187,18 +1329,47 @@ for (const a of still) {
       (arg) => (window as unknown as { shoot(a: unknown): string }).shoot(arg),
       {
         joints: [0],
-        root: part.at,
+        root: at,
         W,
         H,
         fx,
         fy,
         ss: SS,
-        scale: MODEL_SCALE,
+        scale,
       },
     )) as string;
     await p2.close();
     srv.close();
-    await plant(part.id, await decode(url, W, H), [fx, fy], part.at);
+    return { img: await decode(url, W, H), W, H, fx, fy };
+  }
+  for (const part of stallParts) {
+    const r = await renderPart(part.faces, part.at, MODEL_SCALE);
+    await plant(part.id, r.img, [r.fx, r.fy], part.at);
+  }
+  for (const [n, st] of STASHES.entries()) {
+    const rig = cargoPropRig(st.prop);
+    rig.rotation = yaw(st.yaw);
+    const r = await renderPart(
+        flattenRig(rig),
+        [0, 0, 0],
+        MODEL_SCALE * st.size,
+      ),
+      frames = [r.img, glint(r.img, 3, 4), glint(r.img, 6, 4)],
+      sequence = Array.from({ length: TICKS }, (_, t) => {
+        const a = (t + n * 7) % 11,
+          b = (t + n * 3 + 5) % 17;
+        return a === 0 || a === 2 ? 1 : a === 1 || b === 0 ? 2 : 0;
+      });
+    await ballEntity(
+      `caravan-gold-stash-${n + 1}`,
+      frames,
+      r.W,
+      r.H,
+      [r.fx, r.fy],
+      sequence,
+      st.tile,
+      'A stash of the caravan’s gold, glinting in the sun',
+    );
   }
   await b2.close();
 }
@@ -1209,6 +1380,10 @@ fs.writeFileSync(
 fs.writeFileSync(
   'art/supplied/caravan.json',
   JSON.stringify(planted, null, 2) + '\n',
+);
+fs.writeFileSync(
+  'content/ambient/caravan.json',
+  JSON.stringify(ambient, null, 2) + '\n',
 );
 console.log(
   `Caravan: ${moving.length} figures, ${uniqueTotal} poses; ${planted.length} still pieces; centre ${CARAVAN.center}.`,
