@@ -245,3 +245,32 @@ Full-resolution PNGs render the same actual meshes. The older design study
 is clearly identified as reference artwork. The GIF is published separately.
 The complete ZIP is 29,866,502 bytes, strictly below
 30,000,000 bytes. All earlier downloads are preserved.
+
+## More raw gold — natural nuggets and gold-bearing rock
+
+[Complete ZIP — 29.95 MB](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/raw-gold-caravan-3d.zip) · [HD actual-model animation](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/raw-gold-caravan-hd.mp4) · [Raw-gold close-up](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/raw-gold-detail.png) · [Complete scene](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/raw-gold-caravan-scene.png)
+
+The raw-gold asset adds uneven rounded nuggets, larger natural nodules,
+gold-bearing rock with embedded metallic patches, a heaped leather sack and
+loose ground piles. The raw-gold collection combines it with the existing
+dust sacks and pouches. The giving scene reuses the same model in two
+foreground piles. In the main world, a matching rendered sprite sits beside
+the travel cargo at (-28, 119), preserving the current roaming caravan. The
+portable model edition retains the approved animals, named figures and full
+action clips; SOURCE-EDITION.json identifies its source snapshot.
+
+The one ZIP includes nineteen cargo/animal GLBs, ten figure/rig GLBs, every
+shared unchanged PNG runtime texture and normal map, local viewer and reusable
+component, all full action clips, the local animated 3D viewer, source
+code/art and forty transparent lossless WebP directions. Scene and
+reference previews use compact WebP; full-resolution actual PNGs remain in
+the repository and downloads. Full-resolution source masters are packed
+losslessly, with decoded RGBA and original PNG checksums. Keep the model
+folders and textures together. No mesh is decimated during optimization.
+
+The HD MP4 is 960 by 720, 24 fps, twenty seconds, recorded from the actual
+articulated models. It includes walking animals, the treasury, the new
+raw-gold close-up and the giving scene. The large PNGs render the same meshes;
+the old design study remains clearly identified as reference artwork. The
+MP4/GIF tours are separate downloads. The complete ZIP is 29,950,734 bytes,
+strictly below 30,000,000 bytes. All earlier downloads are preserved.
