@@ -437,7 +437,7 @@ for (const a of actors) fs.mkdirSync(`${tmp}/shots/${a}`, { recursive: true });
  * sampling, its frame, scale and route: a rerun only redoes the actors whose
  * art or route changed. Bump an actor's version here when its rig changes.
  */
-const ART = (a: string) => (a.startsWith('pack-camel') ? 'camel-5' : 'v6');
+const ART = (a: string) => (a.startsWith('pack-camel') ? 'camel-6' : 'v7');
 const actorKey = (a: string) =>
   JSON.stringify([
     ART(a),

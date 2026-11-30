@@ -1,11 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { resolve, dirname } from 'node:path';
 import {
   CARGO_PROPS,
   cargoElephant,
   cargoCamel,
   cargoPropRig,
+  treasuryCollection,
   nativeCargoActors,
   type CargoFace,
 } from './gold-cargo';
@@ -42,7 +44,15 @@ describe('the loaded elephant and detailed gold cargo', () => {
       manifest = JSON.parse(readFileSync(folder + 'manifest.json', 'utf8'));
     expect(manifest.models).toHaveLength(17);
     expect(manifest.people).toHaveLength(10);
-    for (const m of manifest.models) {
+    expect(manifest.revision).toBe('gold-overflow-v3');
+    for (const texture of manifest.textures) {
+      const bytes = readFileSync(folder + texture.file);
+      expect(bytes.length).toBe(texture.bytes);
+      expect(createHash('sha256').update(bytes).digest('hex')).toBe(
+        texture.sha256,
+      );
+    }
+    for (const m of [...manifest.models, ...manifest.peopleRecords]) {
       const bytes = readFileSync(folder + m.file);
       expect(bytes.length).toBe(m.bytes);
       expect(createHash('sha256').update(bytes).digest('hex')).toBe(m.sha256);
@@ -50,10 +60,46 @@ describe('the loaded elephant and detailed gold cargo', () => {
         bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString(),
       );
       expect(json.asset.version).toBe('2.0');
+      for (const image of json.images) {
+        const file = resolve(folder, dirname(m.file), image.uri);
+        expect(file.startsWith(resolve(folder, 'textures') + '/')).toBe(true);
+        expect(readFileSync(file).subarray(0, 4).toString('hex')).toBe(
+          '89504e47',
+        );
+      }
+      expect(
+        json.materials.some(
+          (m: { pbrMetallicRoughness?: { baseColorTexture?: unknown } }) =>
+            !!m.pbrMetallicRoughness?.baseColorTexture,
+        ),
+      ).toBe(true);
+      for (const material of json.materials)
+        if (/^(eye|ivory):/.test(material.name))
+          expect(
+            material.pbrMetallicRoughness?.baseColorTexture,
+          ).toBeUndefined();
       expect(json.buffers.every((b: { uri?: string }) => !b.uri)).toBe(true);
       if (m.id.endsWith('-loaded'))
         expect(m.animations).toEqual(['Walk', 'Rest']);
     }
+  });
+  it('matches the marked elephant with compact ears, medium tusks, a gold forehead cloth and an enclosed domed howdah', () => {
+    const rig = rigMatrices(
+      cargoElephant(0, { rest: true, at: [0, 0, 0], heading: 0 }),
+    );
+    const find = (name: string) =>
+      [...rig.values()].find((v) => v.node.name === name)!.node;
+    expect(find('gold-forehead-caparison').faces!.length).toBeGreaterThan(0);
+    expect(find('enclosed-arched-cabin').faces!.length).toBeGreaterThan(0);
+    expect(find('domed-pavilion-roof').faces!.length).toBeGreaterThan(0);
+    expect(find('standard-cloth').faces!.some((f) => f.uv)).toBe(true);
+    const ear = find('ear-1').faces!.flatMap((f) => f.points);
+    expect(Math.max(...ear.map((p) => p[0]))).toBeLessThan(28);
+    expect(
+      Math.max(...ear.map((p) => p[1])) - Math.min(...ear.map((p) => p[1])),
+    ).toBeLessThan(50);
+    const tusk = find('ivory-tusk-1').faces!.flatMap((f) => f.points);
+    expect(Math.max(...tusk.map((p) => p[2]))).toBeLessThan(63);
   });
   it('closes both animal loops with stable cached geometry and finite joint transforms', () => {
     for (const build of [cargoElephant, cargoCamel]) {
@@ -67,6 +113,38 @@ describe('the loaded elephant and detailed gold cargo', () => {
           if (t === 240) expect(value.matrix).toEqual(initial.get(key)!.matrix);
         }
       }
+    }
+  });
+  it('heaps coins above the container rims and keeps the loose treasury spill on the ground', () => {
+    for (const [id, rim, crest] of [
+      ['gold-basket', 22, 29],
+      ['gold-bowl', 7.6, 13],
+      ['treasure-chest', 12, 19],
+    ] as const) {
+      const points = [...rigMatrices(cargoPropRig(id)).values()]
+        .filter((item) => item.node.name !== 'chest-lid')
+        .flatMap((item) => (item.node.faces || []) as CargoFace[])
+        .filter((f) => f.cargoMaterial === 'gold')
+        .flatMap((f) => f.points);
+      expect(Math.max(...points.map((p) => p[1]))).toBeGreaterThan(crest);
+      expect(points.filter((p) => p[1] > rim + 2).length).toBeGreaterThan(500);
+    }
+    const spill = [...rigMatrices(treasuryCollection()).values()].find(
+      (item) => item.node.name === 'gold-overflow-and-counted-stacks',
+    )!.node.faces!;
+    const points = spill.flatMap((f) => f.points);
+    expect(Math.min(...points.map((p) => p[1]))).toBeGreaterThanOrEqual(-1e-6);
+    expect(Math.min(...points.map((p) => p[1]))).toBeLessThan(0.05);
+    expect(Math.max(...points.map((p) => p[2]))).toBeGreaterThan(60);
+    for (const t of [0, 91.5, 240]) {
+      const native = [...rigMatrices(nativeCargoActors(t)).keys()];
+      expect(
+        native.some((key) => key.endsWith('/gold-overflow-and-counted-stacks')),
+      ).toBe(true);
+      const animal = [...rigMatrices(cargoElephant(t)).keys()];
+      expect(
+        animal.some((key) => key.endsWith('/gold-overflow-and-counted-stacks')),
+      ).toBe(false);
     }
   });
   it('plants support feet in world space while the walking animal turns', () => {

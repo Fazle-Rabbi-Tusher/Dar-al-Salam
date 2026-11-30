@@ -31,6 +31,14 @@ test('the caravan roams the desert as realistic sprites, drops gold, pauses and 
   test.setTimeout(120000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (message) => {
+    if (
+      /Could not initialize shader|Fragment shader is not compiled|program not valid/.test(
+        message.text(),
+      )
+    )
+      errors.push(message.text());
+  });
   await page.goto('/');
   await expect(page.locator('.loading-screen')).toHaveCount(0, {
     timeout: 60000,
