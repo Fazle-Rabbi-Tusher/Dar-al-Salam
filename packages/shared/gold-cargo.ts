@@ -1,3 +1,4 @@
+import { tileToModel } from './caravan-scale';
 import maps from './generated/gold-cargo-materials.json' with { type: 'json' };
 import refinedMaps from './generated/gold-cargo-refined.json' with { type: 'json' };
 import type { Vertex3 } from './infrastructure';
@@ -1738,7 +1739,7 @@ function elephantLoad(frame: number): RigNode {
 }
 export function cargoElephant(
   frame: number,
-  options: { rest?: boolean; at?: V; heading?: number } = {},
+  options: { rest?: boolean; at?: V; heading?: number; origin?: V } = {},
 ): RigNode {
   const t = ((frame % 240) + 240) % 240,
     p = t / 240,
@@ -1749,7 +1750,11 @@ export function cargoElephant(
         at: options.at || ([-300, 0, -140] as V),
         heading: options.heading ?? 0.2,
       }
-    : circleAt(distance);
+    : (() => {
+        // Walking its circuit, optionally about another starting point.
+        const c = circleAt(distance);
+        return { ...c, at: add(c.at, options.origin ?? [0, 0, 0]) };
+      })();
   const bob = options.rest
     ? Math.sin(a * 2) * 0.18
     : Math.abs(Math.sin(a * 10)) * 1.05;
@@ -2209,6 +2214,198 @@ export function camelFoot(
   const now = circleAt(distance, radius);
   return turn(sub(world, now.at), -now.heading);
 }
+/* ── The loaded dromedary (rebuilt 2026-11-30 for "make the camels look like real life") ── */
+const hash3 = (x: number, y: number, z: number) => {
+  const s = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453;
+  return s - Math.floor(s);
+};
+function mixHex(a: string, b: string, t: number) {
+  return (
+    '#' +
+    [1, 3, 5]
+      .map((i) => {
+        const v =
+          parseInt(a.slice(i, i + 2), 16) * (1 - t) +
+          parseInt(b.slice(i, i + 2), 16) * t;
+        return Math.round(v).toString(16).padStart(2, '0');
+      })
+      .join('')
+  );
+}
+/** Re-colours a mesh's camel faces by where they sit, with a fine fur grain. */
+function coat(out: CargoFace[], tone: (c: V) => string) {
+  for (const f of out) {
+    if (f.cargoMaterial !== 'camel') continue;
+    const c = mul(
+      f.points.reduce((s, p) => add(s, p), [0, 0, 0] as V),
+      1 / f.points.length,
+    );
+    f.color = tint(
+      tone(c),
+      0.91 +
+        0.17 *
+          hash3(
+            Math.floor(c[0] * 1.6),
+            Math.floor(c[1] * 1.6),
+            Math.floor(c[2] * 1.6),
+          ),
+    );
+  }
+}
+const FUR = {
+  sand: '#bc935e',
+  flank: '#c69e68',
+  pale: '#dcc59b',
+  dark: '#8c6740',
+  hump: '#9a7249',
+  skull: '#a98558',
+  muzzle: '#7a6049',
+  pad: '#6f553a',
+};
+/** The coat of the body, in the spine's frame (z forward, y up). */
+function bodyTone([x, y, z]: V) {
+  if (z > 65) return FUR.muzzle;
+  if (z > 49 && y > 40)
+    return mixHex(FUR.skull, FUR.muzzle, clamp((z - 49) / 18));
+  if (y < -13 && z > 6 && z < 24) return FUR.pad; // the chest callus
+  if (y < -8) return FUR.pale;
+  if (y > 27 && z > -17 && z < 8) return FUR.hump;
+  if (z > 26 && y > 8)
+    return mixHex(FUR.sand, FUR.dark, clamp((y - 8) / 46) * 0.8);
+  return Math.abs(x) > 9 ? FUR.flank : FUR.sand;
+}
+/** Hump height over the back at z (the saddle cloth follows it). */
+const humpAt = (z: number) => 16.5 * Math.exp(-(((z + 5) / 11.5) ** 2));
+/** A point on the cloth that wraps the barrel and hump (θ round the body, z along it). */
+function wrapAt(theta: number, z: number, lift = 0): V {
+  const hb = humpAt(z) / 16.5,
+    rx = 16.4 - 2.2 * ((z + 2) / 26) ** 2 + lift,
+    ry = 20.6 - 2 * ((z + 2) / 26) ** 2 + lift;
+  return [
+    rx * (1 - 0.45 * hb) * Math.sin(theta),
+    ry * Math.cos(theta) + humpAt(z) * Math.max(0, Math.cos(theta)) ** 0.8,
+    z,
+  ];
+}
+function ringAround(
+  c: V,
+  axis: V,
+  r: number,
+  rz = r,
+  from = 0,
+  to = TAU,
+  steps = 28,
+): V[] {
+  const k = unit(axis),
+    a = unit(cross([1, 0, 0], k)),
+    b = unit(cross(k, a));
+  return Array.from({ length: steps + 1 }, (_, i): V => {
+    const t = from + ((to - from) * i) / steps;
+    return add(c, add(mul(a, Math.cos(t) * r), mul(b, Math.sin(t) * rz)));
+  });
+}
+function camelBody() {
+  return mesh('camel-dromedary-v3', (out) => {
+    // Deep chest, barrel and haunch, tucked up behind the ribs.
+    sphere(out, [0, -1, 20], [13.6, 19, 17], 'camel', 40, 28, 0.003);
+    sphere(out, [0, 0, -3], [14.8, 19.5, 25], 'camel', 44, 30, 0.003);
+    sphere(out, [0, 1, -26], [13.8, 18.5, 15.5], 'camel', 40, 28, 0.003);
+    sphere(out, [0, -2, -14], [13.2, 16.5, 14], 'camel', 32, 22);
+    // The hump: a fat-store cone, sagging a little forward.
+    sphere(out, [0, 21, -5], [8.2, 13, 13.5], 'camel', 36, 26, 0.004);
+    sphere(out, [0, 13, -4], [11.5, 9, 19], 'camel', 32, 22);
+    // The shoulder rising into the neck.
+    sphere(out, [0, 10, 24], [9.5, 13, 11], 'camel', 28, 20);
+    // The long S-curved neck: thick at the shoulder, slim at the head.
+    sweep(
+      out,
+      [
+        [0, 8, 27],
+        [0, 15, 34],
+        [0, 27, 40],
+        [0, 41, 45],
+        [0, 51, 52],
+      ],
+      (t) => 11.4 - t * 6.2,
+      'camel',
+      24,
+    );
+    // The throat's shaggy mane.
+    for (let i = 0; i < 5; i++)
+      sphere(
+        out,
+        [0, 18 + i * 5.5, 38.5 + i * 2.1],
+        [3.4 - i * 0.3, 4.2, 3],
+        'camel',
+        12,
+        8,
+      );
+    // The head: skull, brow, long muzzle, soft nose pad, drooping lip.
+    sphere(out, [0, 54, 57], [5.2, 6.4, 8.4], 'camel', 28, 20, 0.004);
+    sphere(out, [0, 59.4, 54.5], [3.2, 2, 3.6], 'camel', 14, 10);
+    sweep(
+      out,
+      [
+        [0, 53, 60],
+        [0, 50, 68],
+        [0, 47.6, 71.5],
+      ],
+      (t) => 4.8 - t * 1.1,
+      'camel',
+      18,
+    );
+    sweep(
+      out,
+      [
+        [0, 50.6, 60],
+        [0, 46.6, 68],
+        [0, 45.2, 70.5],
+      ],
+      (t) => 3.1 - t * 0.9,
+      'camel',
+      14,
+    );
+    sphere(out, [0, 46.4, 72.4], [3.5, 2.8, 2.6], 'camel', 18, 12);
+    for (const s of [-1, 1]) {
+      sphere(out, [s * 5.1, 55.6, 58.6], [0.95, 0.95, 0.6], 'eye', 12, 8);
+      sphere(out, [s * 4.9, 57.5, 58], [1.8, 1, 2.7], 'camel', 12, 8);
+      sphere(out, [s * 1.6, 47, 73.9], [0.7, 0.5, 0.35], 'eye', 8, 6);
+      sphere(out, [s * 4.6, 62, 52.4], [1.3, 3.1, 1.6], 'camel', 12, 10);
+    }
+    // The sternum callus and the sheath of belly fur.
+    sphere(out, [0, -17.5, 14], [7.6, 3, 7], 'camel', 16, 10);
+    coat(out, bodyTone);
+  });
+}
+function camelLeg(upper: boolean, rear: boolean) {
+  const [r0, r1] = upper ? (rear ? [7.8, 4.6] : [6.6, 4.3]) : [3.3, 2.7];
+  return mesh(`camel-leg-v3-${upper}-${rear}`, (out) => {
+    lathe(
+      out,
+      upper
+        ? [
+            [0, r0],
+            [9, r0 * 0.92],
+            [26, r1 * 1.08],
+            [38, r1],
+          ]
+        : [
+            [0, r0],
+            [8, 2.6],
+            [28, 2.4],
+            [34, 3.1],
+            [38, 2.8],
+          ],
+      'camel',
+      18,
+    );
+    coat(out, ([, y]) =>
+      upper
+        ? mixHex(FUR.flank, FUR.sand, y / 38)
+        : mixHex(FUR.sand, FUR.flank, y / 38),
+    );
+  });
+}
 export function cargoCamel(frame: number, pose?: CargoPose): RigNode {
   const t = ((frame % 240) + 240) % 240,
     p = t / 240;
@@ -2219,181 +2416,214 @@ export function cargoCamel(frame: number, pose?: CargoPose): RigNode {
   };
   const stride = (state.distance / 58) * TAU,
     bob = Math.abs(Math.sin(stride)) * state.walk * 0.55;
-  const spine = cargoNode('camel-spine', undefined, [0, 76 + bob, 0], []);
-  spine.children.push(
-    cargoNode(
-      'dromedary-anatomy',
-      mesh('cargo-camel-anatomy', (out) => {
-        torso(
-          out,
-          [
-            [-46, 1, 0, 0],
-            [-36, 0, 17, 21],
-            [-18, -2, 23, 24],
-            [6, -1, 23, 24],
-            [25, 1, 21, 23],
-            [38, 3, 13, 17],
-            [43, 5, 0, 0],
-          ],
-          'camel',
-          64,
-          52,
-        );
-        sphere(out, [0, 21, -7], [15, 20, 22], 'camel', 48, 32, 0.001);
-        neckTube(
-          out,
-          [
-            [4, 26, 14, 15],
-            [12, 36, 12, 13],
-            [23, 38, 9, 11],
-            [35, 42, 7, 8.5],
-            [43, 53, 6, 7],
-          ],
-          'camel',
-        );
-        // Cheeks, long upper muzzle, split upper lip, nostrils and heavy lids.
-        sphere(out, [0, 45, 60], [7.2, 8.2, 13.8], 'camel', 40, 28, 0.001);
-        sphere(out, [0, 40.7, 72.8], [5.9, 5.8, 10.2], 'camel', 36, 24);
-        for (const side of [-1, 1]) {
-          sphere(out, [side * 2.5, 39.2, 80.5], [3, 2, 3], 'camel', 24, 16);
-          sphere(out, [side * 5.6, 53.2, 53], [2.2, 4.2, 1.7], 'camel', 24, 16);
-          sphere(out, [side * 6.3, 46.8, 62], [0.72, 0.65, 0.5], 'eye', 20, 14);
-          sweep(
-            out,
-            [
-              [side * 5, 48, 63.2],
-              [side * 6.4, 48.2, 61.6],
-              [side * 7.1, 47.3, 60.5],
-            ],
-            0.34,
-            'camel',
-            8,
-          );
-          sphere(out, [side * 3.7, 42.3, 80], [0.8, 0.48, 0.42], 'eye', 16, 10);
-        }
-        sweep(
-          out,
-          [
-            [-4.4, 37.8, 80],
-            [0, 37.2, 82.5],
-            [4.4, 37.8, 80],
-          ],
-          0.13,
-          'leather',
-          8,
-        );
-      }),
-    ),
-  );
+  const spine = cargoNode('camel-spine', undefined, [0, 64 + bob, 0], []);
+  spine.children.push(cargoNode('dromedary-anatomy', camelBody()));
   const load = cargoNode('camel-supported-load', undefined, [0, 0, 0], []);
   load.children.push(
     cargoNode(
       'camel-saddle-rug',
-      mesh('camel-saddle-rug', (out) => {
+      mesh('camel-saddle-rug-v3', (out) => {
         surface(
           out,
-          (u, v) => {
-            const x = (u - 0.5) * 58,
-              z = -28 + v * 52,
-              y =
-                23 +
-                18 * Math.sqrt(Math.max(0, 1 - ((z + 5) / 24) ** 2)) -
-                Math.max(0, Math.abs(x) - 7) * 2.1;
-            return [x, y, z];
-          },
-          40,
-          28,
+          (u, v) => wrapAt((u - 0.5) * 4.1, -26 + v * 50, 1.6),
+          44,
+          30,
           'brocade',
-          (u, v) => [u * 2, v * 2],
+          (u, v) => [u * 3, v * 2],
         );
-        for (const s of [-1, 1])
-          for (let j = 0; j < 12; j++) {
-            const z = -25 + j * 4;
+        // Gold braid along the borders and a ridge of gold up the hump.
+        for (const s of [-1, 1]) {
+          sweep(
+            out,
+            Array.from({ length: 26 }, (_, i): V =>
+              wrapAt(s * 2.05, -26 + (i * 50) / 25, 1.7),
+            ),
+            0.55,
+            'gold',
+            6,
+          );
+          for (let j = 0; j < 17; j++) {
+            const z = -25 + j * 3,
+              e = wrapAt(s * 2.05, z, 1.7);
             sweep(
               out,
-              [
-                [s * 28, -16, z],
-                [s * 28, -21, z],
-              ],
-              0.18,
+              [e, add(e, [s * 0.4, -3, 0]), add(e, [s * 0.6, -5.2, 0])],
+              0.3,
               'gold',
               5,
             );
+            sphere(
+              out,
+              add(e, [s * 0.6, -6, 0]),
+              [0.75, 0.9, 0.75],
+              'gold',
+              10,
+              6,
+            );
           }
+        }
+        for (const z of [-26, 24])
+          sweep(
+            out,
+            Array.from({ length: 22 }, (_, i): V =>
+              wrapAt(-2.05 + (i * 4.1) / 21, z, 1.7),
+            ),
+            0.5,
+            'gold',
+            6,
+          );
+        // A gold plate on the hump, ringed with beads.
+        const top = wrapAt(0, -6, 1.8);
+        sphere(out, add(top, [0, 0.4, 0]), [5.2, 0.9, 5.2], 'gold', 20, 8);
+        ring(out, add(top, [0, 1.2, 0]), 4.4, 4.4, 0.35, 'gold', 24);
+        sphere(out, add(top, [0, 1.6, 0]), [1.6, 1.1, 1.6], 'gold', 12, 8);
       }),
     ),
   );
-  for (const side of [-1, 1])
+  // Heavy panniers of coin, and bars strapped across the back.
+  for (const side of [-1, 1]) {
     load.children.push(
       cargoNode(
         'camel-gold-basket-' + side,
         cargoPropFaces('gold-basket'),
-        [side * 29, -22, -8],
+        [side * 28, -33, -4],
         [],
         undefined,
-        [0.7, 0.95, 0.85],
+        [0.88, 1.02, 0.92],
+      ),
+      cargoNode(
+        'camel-basket-coin-heap-' + side,
+        cargoPropFaces('coin-hoard'),
+        [side * 28, -10.5, -4],
+        [],
+        yaw(side * 0.6),
+        [0.5, 0.75, 0.5],
+      ),
+    );
+  }
+  for (const [i, z] of [-20, 13].entries())
+    load.children.push(
+      cargoNode(
+        'camel-gold-bars-' + (i + 1),
+        cargoPropFaces('gold-ingots'),
+        [0, 21.6 + humpAt(z), z],
+        [],
+        yaw(Math.PI / 2),
+        [0.62, 0.62, 0.62],
       ),
     );
   load.children.push(
     cargoNode(
       'camel-knotted-load-straps',
-      mesh('camel-straps-and-buckles', (out) => {
-        for (const z of [-20, 9]) {
+      mesh('camel-straps-and-buckles-v3', (out) => {
+        for (const z of [-19, 8]) {
           sweep(
             out,
-            [
-              [-37, 1, z],
-              [-24, 17, z],
-              [-8, 40, z],
-              [8, 40, z],
-              [24, 17, z],
-              [37, 1, z],
-            ],
-            0.55,
+            Array.from({ length: 30 }, (_, i): V =>
+              wrapAt(-2.35 + (i * 4.7) / 29, z, 2.6),
+            ),
+            0.6,
             'rope',
             8,
           );
-          sweep(
-            out,
-            [
-              [-18, 6, z],
-              [-15, -22, z],
-              [0, -25, z],
-              [15, -22, z],
-              [18, 6, z],
-            ],
-            0.8,
-            'leather',
-            8,
-          );
-          for (const s of [-1, 1])
-            box(out, [s * 22, 13, z], [3, 4, 1.2], 'gold');
+          for (const s of [-1, 1]) {
+            box(
+              out,
+              add(wrapAt(s * 1.5, z, 3), [0, 0, 0]),
+              [3, 4, 1.4],
+              'gold',
+            );
+            sweep(
+              out,
+              [wrapAt(s * 2.3, z, 2.6), [s * 24, -12, z], [s * 27, -20, z - 1]],
+              0.5,
+              'rope',
+              6,
+            );
+          }
         }
+        // The girth strap under the belly.
         sweep(
           out,
-          [
-            [-5.5, 45, 72],
-            [-5.8, 40.5, 78],
-            [0, 39, 82],
-            [5.8, 40.5, 78],
-            [5.5, 45, 72],
-          ],
-          0.55,
+          Array.from({ length: 18 }, (_, i): V =>
+            wrapAt(Math.PI - 1.2 + (i * 2.4) / 17, 4, 2.4),
+          ),
+          0.8,
           'leather',
           8,
         );
+        // The halter: gold noseband, browband, cheek straps and brow medallion.
+        sweep(
+          out,
+          ringAround([0, 49.4, 64], [0, 0.2, 1], 5.2, 5.1),
+          0.65,
+          'gold',
+          6,
+        );
+        sweep(
+          out,
+          ringAround([0, 54.6, 54.6], [0, 0.3, 1], 6.1, 7),
+          0.6,
+          'gold',
+          6,
+        );
+        for (const s of [-1, 1])
+          sweep(
+            out,
+            [
+              [s * 5.7, 55, 56],
+              [s * 5.6, 52, 60],
+              [s * 5, 50.2, 65],
+            ],
+            0.5,
+            'leather',
+            6,
+          );
+        sphere(out, [0, 58.6, 59.6], [2.8, 2.8, 0.8], 'gold', 16, 8);
+        ring(out, [0, 58.6, 60.2], 2.1, 2.1, 0.22, 'gold', 16);
+        for (const s of [-1, 1]) {
+          sphere(out, [s * 4.6, 64.3, 52.4], [0.9, 1.4, 0.9], 'gold', 8, 6);
+          sphere(out, [s * 5.9, 52.2, 63.5], [0.9, 0.9, 0.9], 'gold', 8, 6);
+        }
+        // The neck collar: two gold chains, a row of pendants and a bell.
+        const neck: V = [0, 27, 40.2],
+          axis: V = [0, 0.92, 0.39];
+        for (const [dy, r] of [
+          [0, 8.9],
+          [-3.2, 9.4],
+        ] as [number, number][])
+          sweep(
+            out,
+            ringAround(add(neck, [0, dy, dy * 0.4]), axis, r, r, 0, TAU, 32),
+            0.5,
+            'gold',
+            6,
+          );
+        for (let i = 0; i < 9; i++) {
+          const a = 0.4 + (i / 8) * 2.4,
+            r = ringAround(
+              add(neck, [0, -3.2, -1.3]),
+              axis,
+              9.4,
+              9.4,
+              a,
+              a,
+              1,
+            )[0];
+          sweep(out, [r, add(r, [0, -2.5, 0.4])], 0.2, 'gold', 4);
+          sphere(out, add(r, [0, -3.3, 0.6]), [1.5, 1.7, 0.5], 'gold', 12, 8);
+        }
+        sphere(out, [0, 14.4, 43.5], [2.4, 2.9, 2.4], 'gold', 16, 12);
         sweep(
           out,
           [
-            [-5.5, 47.5, 61],
-            [0, 50.5, 66],
-            [5.5, 47.5, 61],
+            [0, 22, 41],
+            [0, 17, 43],
           ],
-          0.4,
-          'rope',
-          8,
+          0.25,
+          'gold',
+          4,
         );
-        sphere(out, [0, 36, 78], [1, 1.3, 1], 'gold', 12, 8);
       }),
     ),
   );
@@ -2401,21 +2631,22 @@ export function cargoCamel(frame: number, pose?: CargoPose): RigNode {
   spine.children.push(
     cargoNode(
       'camel-tail',
-      mesh('camel-tail', (out) => {
+      mesh('camel-tail-v3', (out) => {
         sweep(
           out,
           [
             [0, 0, 0],
-            [0, -14, -8],
-            [0, -28, -10],
+            [0, -12, -5],
+            [0, -23, -6],
           ],
-          0.8,
+          1.3,
           'camel',
-          8,
+          10,
         );
-        sphere(out, [0, -29, -10], [1.8, 3, 1.8], 'leather', 14, 10);
+        sphere(out, [0, -27, -6.4], [2.1, 4.8, 1.8], 'camel', 14, 10);
+        coat(out, ([, y]) => (y < -20 ? FUR.dark : FUR.sand));
       }),
-      [0, 0, -33],
+      [0, 9, -39],
       [],
       roll(Math.sin(p * TAU * 2) * 0.08),
     ),
@@ -2428,35 +2659,25 @@ export function cargoCamel(frame: number, pose?: CargoPose): RigNode {
       const forward =
           u < 0.6 ? 17.4 - 58 * u : -17.4 + 34.8 * ease((u - 0.6) / 0.4),
         lift = u < 0.6 ? 0 : Math.sin(((u - 0.6) / 0.4) * Math.PI) * 7;
+      const rear = fore < 0;
       const foot: V = pose
           ? [side * 10.5, lift * state.walk, fore * 24 + forward * state.walk]
           : camelFoot(state.distance, phase, side, fore),
-        hip: V = [side * 11, 71 + bob, fore * 24],
+        hip: V = [side * (rear ? 10.6 : 10), (rear ? 63 : 58) + bob, fore * 24],
         knee: V = [
-          side * 11,
-          36,
-          fore * 24 + (foot[2] - fore * 24) * 0.45 + fore * 2,
+          side * 10.4,
+          rear ? 30 : 27,
+          fore * 24 + (foot[2] - fore * 24) * 0.45 + fore * (rear ? 4 : 2),
         ];
-      for (const [part, from, to, r0, r1] of [
-        ['upper', hip, knee, fore === 1 ? 6 : 7.8, 3.4],
-        ['lower', knee, foot, 3.4, 2.6],
-      ] as [string, V, V, number, number][]) {
+      for (const [part, from, to] of [
+        ['upper', hip, knee],
+        ['lower', knee, foot],
+      ] as [string, V, V][]) {
         const delta = sub(to, from);
         children.push(
           cargoNode(
             `camel-leg-${side}-${fore}-${part}`,
-            mesh(`cargo-camel-leg-${r0}`, (out) =>
-              lathe(
-                out,
-                [
-                  [0, r0],
-                  [15, r0 * 0.85],
-                  [38, r1],
-                ],
-                'camel',
-                20,
-              ),
-            ),
+            camelLeg(part === 'upper', rear),
             from,
             [],
             aim(delta),
@@ -2466,10 +2687,30 @@ export function cargoCamel(frame: number, pose?: CargoPose): RigNode {
       }
       children.push(
         cargoNode(
+          `camel-knee-${side}-${fore}`,
+          mesh('camel-knee-pad', (out) => {
+            sphere(out, [0, 0, 0.8], [3.7, 4.2, 4.1], 'camel', 14, 10);
+            coat(out, () => FUR.pad);
+          }),
+          knee,
+        ),
+        cargoNode(
           `camel-hoof-${side}-${fore}`,
-          mesh('camel-soft-hoof', (out) => {
-            for (const s of [-1, 1])
-              sphere(out, [s * 1.2, 1.5, 2], [1.9, 1.5, 4.6], 'camel', 16, 10);
+          mesh('camel-soft-pad-v3', (out) => {
+            // One broad padded foot with two toes, as a camel's.
+            sphere(out, [0, 2.3, 2.6], [4.7, 2.5, 6], 'leather', 20, 12);
+            for (const s of [-1, 1]) {
+              sphere(
+                out,
+                [s * 1.9, 2.1, 7.4],
+                [1.5, 1.1, 1.4],
+                'leather',
+                10,
+                8,
+              );
+              sphere(out, [s * 1.9, 4.6, 0.5], [1.9, 1.7, 2.6], 'camel', 10, 8);
+            }
+            coat(out, () => FUR.sand);
           }),
           foot,
         ),
@@ -2830,15 +3071,21 @@ export function treasuryCollection(): RigNode {
   );
   return cargoNode('treasury-collection', undefined, [0, 0, 0], children);
 }
+/** The elephant's circuit is a circle on the far south-west sand, centred on tile (-31, 132). */
+const elephantOrigin = (): V => {
+  const [x, z] = tileToModel(-31, 132);
+  return [x - elephantRadius, 0, z];
+};
 export function nativeCargoActors(frame: number): RigNode {
   const left = treasuryCollection();
   left.name = 'foreground-treasury';
-  left.position = [-200, 0, 310];
+  const [lx, lz] = tileToModel(-47, 106);
+  left.position = [lx, 0, lz];
   left.scale = [0.8, 0.8, 0.65];
   const right = cargoNode(
     'travel-equipment',
     undefined,
-    [180, 0, 320],
+    [...tileToModel(-30, 116)].flatMap((v, i) => (i ? [0, v] : [v])) as V,
     [
       cargoNode('rolled-rugs', cargoPropFaces('rolled-carpets')),
       cargoNode('water-skins', cargoPropFaces('water-skins'), [26, 0, 0]),
@@ -2857,14 +3104,15 @@ export function nativeCargoActors(frame: number): RigNode {
     'elephant-and-gold-cargo',
     undefined,
     [0, 0, 0],
+    // Keep the elephant's roaming circuit and the extra stationary raw cargo.
     [
-      cargoElephant(frame, { rest: true }),
+      cargoElephant(frame, { origin: elephantOrigin() }),
       left,
       right,
       cargoNode(
         'raw-gold-cargo',
         cargoPropFaces('raw-gold'),
-        [120, 0, 334],
+        [tileToModel(-28, 119)[0], 0, tileToModel(-28, 119)[1]],
         [],
         undefined,
         [0.9, 0.9, 0.9],

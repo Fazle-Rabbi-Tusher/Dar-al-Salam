@@ -70,6 +70,7 @@ try {
   const files = [
     'packages/shared/gold-cargo.ts',
     'packages/shared/gold-cargo.test.ts',
+    'packages/shared/caravan-scale.ts',
     'packages/shared/gold-carriers.ts',
     'packages/shared/carrier-human.ts',
     'packages/shared/carrier-variants.ts',

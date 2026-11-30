@@ -2,6 +2,7 @@ import type { Point } from './iso';
 import type { Face3, InfrastructureModel, Vertex3 } from './infrastructure';
 import { MeshBuilder } from './laboratory';
 import { TILE_SIDE } from './planet';
+import { CARAVAN_CENTRE, MODEL_SCALE, tileToModel } from './caravan-scale';
 import faces from './generated/mali-faces.json' with { type: 'json' };
 import cloth from './generated/mali-cloth.json' with { type: 'json' };
 import { realisticMansa } from './mansa-reference';
@@ -26,17 +27,25 @@ export type RigNode = {
   faces?: RigFace[];
   children: RigNode[];
 };
+/**
+ * The caravan's ground: the open desert west of Massawa (owner's request,
+ * 2026-11: "place them on the desert"), between the coast and the town.
+ * `tile`/`footprint` bound every actor, stall and roaming loop (2026-11-26:
+ * "they should roam around the desert"); nothing wild grows there.
+ */
 export const CARAVAN = {
-  tile: [-52, 60] as Point,
-  footprint: [36, 32] as Point,
-  center: [-34, 76] as Point,
+  // The plot covers every roaming loop (tiles x −50…14, y 66…138).
+  tile: [-50, 66] as Point,
+  footprint: [64, 72] as Point,
+  center: CARAVAN_CENTRE as Point,
   stops: [-115, 0, 115],
   guards: 12,
   camels: 4,
 };
+export { MODEL_SCALE, tileToModel };
 export const caravanTile = (x: number, z: number): Point => [
-  CARAVAN.center[0] + x / TILE_SIDE,
-  CARAVAN.center[1] + z / TILE_SIDE,
+  CARAVAN.center[0] + (x * MODEL_SCALE) / TILE_SIDE,
+  CARAVAN.center[1] + (z * MODEL_SCALE) / TILE_SIDE,
 ];
 export const inCaravanPlot = ([x, y]: Point, margin = 2) =>
   x >= CARAVAN.tile[0] - margin &&
@@ -770,52 +779,148 @@ export function human(p: HumanPose): RigNode {
   return node(p.name, undefined, p.at, yaw(p.yaw), children);
 }
 
-// The twenty-second route has three complete, calm handovers. At the return
-// lane the caravan curves behind the market, then settles at its first stop.
+/*
+ * The twenty-second route. Three calm handovers on the market lane (STOPS),
+ * two short walks between them, then a long roam through the open desert
+ * (owner's request, 2026-11-26: "they should roam around the desert"): out
+ * east, round the dunes to the north and back down the western sand to the
+ * first stop. The roam is a smooth spline walked at an even, brisk pace
+ * (about 2 m/s, with gentle starts and stops); everyone behind follows the
+ * same ground.
+ */
+export const STOPS = [0, 26, 52];
+export const STAY = 10;
+const LANE = 16,
+  ROAM_FROM = STOPS[2] + STAY;
+/**
+ * The ruler's roam, as world tiles: out east from the last stop, north,
+ * west across the sand beside the oasis and back down and east into the
+ * first stop (both ends run east along the lane). Corners are rounded (radius `FILLET` model units) so the
+ * guards' double file never bunches.
+ */
+const ROAM_TILES: [number, number][] = [
+  [-27, 100.7],
+  [-27, 92],
+  [-47, 92],
+  [-47, 100.7],
+];
+const FILLET = 70;
+function roundedPolyline(points: [number, number][], radius: number) {
+  const out: [number, number][] = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const [p, q, r] = [points[i - 1], points[i], points[i + 1]],
+      d1 = [q[0] - p[0], q[1] - p[1]],
+      d2 = [r[0] - q[0], r[1] - q[1]],
+      l1 = Math.hypot(d1[0], d1[1]),
+      l2 = Math.hypot(d2[0], d2[1]),
+      u = [d1[0] / l1, d1[1] / l1],
+      v = [d2[0] / l2, d2[1] / l2],
+      turn = Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1])));
+    if (turn < 1e-3) {
+      out.push(q);
+      continue;
+    }
+    const tangent = Math.min(radius * Math.tan(turn / 2), 0.45 * l1, 0.45 * l2),
+      r2 = tangent / Math.tan(turn / 2),
+      a = [q[0] - u[0] * tangent, q[1] - u[1] * tangent],
+      side = Math.sign(u[0] * v[1] - u[1] * v[0]),
+      centre = [a[0] - u[1] * side * r2, a[1] + u[0] * side * r2],
+      start = Math.atan2(a[1] - centre[1], a[0] - centre[0]),
+      steps = Math.max(6, Math.ceil(turn * 14));
+    for (let k = 0; k <= steps; k++) {
+      const f = start + side * turn * (k / steps);
+      out.push([centre[0] + Math.cos(f) * r2, centre[1] + Math.sin(f) * r2]);
+    }
+  }
+  out.push(points.at(-1)!);
+  return out;
+}
+let roamCache: { points: [number, number][]; lengths: number[] } | undefined;
+function roamPath() {
+  if (roamCache) return roamCache;
+  const lane = CARAVAN.stops,
+    waypoints: [number, number][] = [
+      [lane[2], 20],
+      ...ROAM_TILES.map(([x, y]) => tileToModel(x, y)),
+      [lane[0], 20],
+    ];
+  const points: [number, number][] = [];
+  for (const [i, p] of roundedPolyline(waypoints, FILLET).entries()) {
+    const last = points.at(-1);
+    if (i === 0 || Math.hypot(p[0] - last![0], p[1] - last![1]) > 0.5)
+      points.push(p);
+  }
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++)
+    lengths.push(
+      lengths[i - 1] +
+        Math.hypot(
+          points[i][0] - points[i - 1][0],
+          points[i][1] - points[i - 1][1],
+        ),
+    );
+  return (roamCache = { points, lengths });
+}
+/** Distance along the roam, from 0 to 1, walked at an even pace with soft ends. */
+function pace(u: number, ramp = 0.14) {
+  const v = 1 / (1 - ramp);
+  if (u < ramp) return { s: (v * u * u) / (2 * ramp), speed: u / ramp };
+  if (u > 1 - ramp)
+    return { s: 1 - (v * (1 - u) ** 2) / (2 * ramp), speed: (1 - u) / ramp };
+  return { s: v * (u - ramp / 2), speed: 1 };
+}
 export function caravanState(frame: number) {
   const t = ((frame % 240) + 240) % 240;
-  let x = -115,
+  let x = CARAVAN.stops[0],
     z = 20,
     heading = Math.PI / 2,
     travel = 0,
     walk = 0,
     station = 0,
-    progress = t / 24;
-  if (t >= 24 && t < 64) {
-    const u = (t - 24) / 40,
+    progress = t / STAY;
+  if (t >= STOPS[0] + STAY && t < STOPS[1]) {
+    const u = (t - STOPS[0] - STAY) / LANE,
       k = ease(u);
     x = -115 + 115 * k;
     travel = 115 * k;
     walk = Math.sin(Math.PI * u);
     station = -1;
-  } else if (t >= 64 && t < 88) {
+  } else if (t >= STOPS[1] && t < STOPS[1] + STAY) {
     x = 0;
     station = 1;
-    progress = (t - 64) / 24;
+    progress = (t - STOPS[1]) / STAY;
     travel = 115;
-  } else if (t >= 88 && t < 128) {
-    const u = (t - 88) / 40,
+  } else if (t >= STOPS[1] + STAY && t < STOPS[2]) {
+    const u = (t - STOPS[1] - STAY) / LANE,
       k = ease(u);
     x = 115 * k;
     travel = 115 + 115 * k;
     walk = Math.sin(Math.PI * u);
     station = -1;
-  } else if (t >= 128 && t < 152) {
+  } else if (t >= STOPS[2] && t < ROAM_FROM) {
     x = 115;
     station = 2;
-    progress = (t - 128) / 24;
+    progress = (t - STOPS[2]) / STAY;
     travel = 230;
-  } else if (t >= 152) {
-    const u = (t - 152) / 88,
-      a = ease(u) * Math.PI;
-    // A rear arc returns to the first stop; both end tangents point east.
-    x = 115 * Math.cos(a) + 80 * Math.sin(2 * a);
-    z = 20 - 155 * Math.sin(a) ** 2;
-    const dx = -115 * Math.sin(a) + 160 * Math.cos(2 * a),
-      dz = -310 * Math.sin(a) * Math.cos(a);
-    heading = Math.atan2(dx, dz);
-    travel = 230 + a * 95;
-    walk = Math.sin(Math.PI * u);
+  } else if (t >= ROAM_FROM) {
+    const { points, lengths } = roamPath(),
+      total = lengths.at(-1)!,
+      { s, speed } = pace((t - ROAM_FROM) / (240 - ROAM_FROM)),
+      d = s * total;
+    let lo = 0,
+      hi = lengths.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (lengths[mid] <= d) lo = mid;
+      else hi = mid;
+    }
+    const part = (d - lengths[lo]) / Math.max(1e-9, lengths[hi] - lengths[lo]),
+      [a, b] = [points[lo], points[hi]];
+    x = a[0] + (b[0] - a[0]) * part;
+    z = a[1] + (b[1] - a[1]) * part;
+    heading = Math.atan2(b[0] - a[0], b[1] - a[1]);
+    travel = 230 + d;
+    walk = speed;
     station = -1;
   }
   return {
@@ -827,9 +932,11 @@ export function caravanState(frame: number) {
     station,
     progress: clamp(progress),
     giving: station >= 0,
-    gifts: Number(t >= 12) + Number(t >= 76) + Number(t >= 140),
+    gifts: STOPS.filter((start) => t >= start + STAY / 2).length,
   };
 }
+/** Length of the desert roam (model units). */
+export const roamLength = () => roamPath().lengths.at(-1)!;
 export function rulerTile(frame: number): Point {
   const p = caravanState(frame).point;
   return caravanTile(p[0], p[2]);
@@ -883,7 +990,7 @@ export function followerState(frame: number, behind: number, lateral = 0) {
 }
 export function handoverState(frame: number, index: number) {
   const s = caravanState(frame),
-    local = (s.t - [0, 64, 128][index]) / 24,
+    local = (s.t - STOPS[index]) / STAY,
     active = local >= 0 && local <= 1,
     p = clamp(local),
     contact: Vertex3 = [CARAVAN.stops[index], 59, 45];

@@ -1,0 +1,5 @@
+{
+  "edition": "raw-gold-v5",
+  "modelSourceCommit": "9b009ad75e0b54a10d14b3cbeb5ed6baced803d7",
+  "description": "Portable 3D models with the original full action clips. The main world uses the current roaming sprite caravan and a raw-gold prop baked from the same nugget and ore geometry."
+}

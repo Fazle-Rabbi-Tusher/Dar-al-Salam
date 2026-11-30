@@ -39,7 +39,10 @@ The raw-gold edition adds uneven natural nuggets, larger nodules, a heaped
 leather sack, loose ground piles and gold-bearing rock with embedded metallic
 patches. Choose the raw-gold asset or the combined raw-gold collection to
 inspect it from every angle. The giving scene and native travel cargo also
-show the new raw gold beside the existing coins and dust.
+show the new raw gold beside the existing coins and dust. In the main world,
+the raw-gold prop is rendered into a matching desert sprite beside the current
+roaming caravan. This portable edition retains its original full 3D action
+clips; `SOURCE-EDITION.json` records the model source snapshot.
 
 `index.html` previews the actual animated models. `sprites/` contains
 transparent rendered directions; `gold-cargo-scene.png` shows the complete

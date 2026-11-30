@@ -42,9 +42,8 @@ individual pieces readable. Coins overlap the container lips, while the
 stationary treasury has a broad spill sloping from the open chest to a loose
 floor apron, extra full baskets, ingots and coin piles. The portable giving
 scene has additional foreground gold. Floor scatter belongs to the stationary
-treasury; the animals and carriers keep their supported loads. The native
-treasury sits slightly farther inside its original cleared plot to contain
-the larger spill. The approved elephant anatomy and howdah are retained.
+treasury; the animals and carriers keep their supported loads. The approved
+elephant anatomy and howdah are retained in this portable asset edition.
 
 The gold-dust edition adds open and tied leather pouches with side stitching,
 drawstrings and rolled mouths, larger canvas and leather sacks, settled powder
@@ -61,8 +60,13 @@ gold-bearing rock. Nuggets have rounded lobes, small creases, continuous
 normals and a rough metallic finish; the rock matrix retains broken facets
 and embedded gold patches. The `raw-gold-collection` view composes the new
 asset beside the original dust sacks and pouches. The main scene reuses the
-same raw-gold asset in two foreground piles. Native raw gold sits beside
-the travel equipment inside the original cleared plot.
+same raw-gold asset in two foreground piles. In the main world, a supplied
+sprite rendered from the same raw-gold geometry sits beside the travel cargo
+at tile (-28, 119), using the caravan's current desert lighting and scale.
+The world keeps its roaming sprite caravan; this portable edition retains
+the complete independently rotatable 3D models and original full action clips.
+`SOURCE-EDITION.json` records the portable model source commit. Its included
+source snapshot predates the world's subsequent switch to roaming sprites.
 
 ## Materials and the portable bundle
 
