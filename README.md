@@ -189,3 +189,31 @@ renders. The clearly labeled reference study is separate design artwork.
 The redundant GIF preview is published separately to keep the complete ZIP
 strictly below 30,000,000 bytes. Its actual size is
 29,359,755 bytes. All earlier downloads are preserved.
+
+## Overflowing gold — full baskets and treasury spill
+
+[Complete ZIP — 29.43 MB](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-caravan-overflow-3d.zip) · [HD actual-model animation](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-caravan-overflow-hd.mp4) · [Gold close-up](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-overflow-detail.png) · [Loaded elephant](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/elephant-gold-overflow.png) · [Complete scene](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-caravan-overflow-scene.png)
+
+The owner's approved elephant anatomy and enclosed golden howdah are retained.
+Bowls, panniers and open chests now hold layered coin heaps above their rims,
+with solid coin edges and raised borders, counted stacks, extra full baskets,
+ingots, a wide chest-to-floor treasury spill and loose foreground coins.
+Stationary floor scatter stays clear of moving loads; the native treasury
+fits inside its original plot. Existing carrying, walking, resting and
+gold-sharing routines remain intact.
+
+The one ZIP includes all seventeen cargo/animal GLBs, ten figure/rig GLBs,
+every shared unchanged PNG runtime texture, local viewer and component,
+all action clips, the full twenty-second smaller MP4 preview, transparent
+lossless WebP directions, three actual scene previews and source code/art.
+Keep the model folders and textures together. The two large source-art
+masters are packed as lossless full-resolution WebP; every decoded RGBA byte
+is verified and SOURCE-ART-INTEGRITY.json records the original PNG hashes.
+Unmodified original PNGs remain in the app repository and earlier packs.
+No authored geometry is decimated during export or optimization.
+
+The separate HD MP4 is 960 by 720, 24 fps, twenty seconds, recorded from the
+actual articulated models. PNG previews render those same meshes. The older
+design study remains clearly labelled as reference artwork. The GIF is
+published separately. The complete ZIP is 29,433,532
+bytes, strictly below 30,000,000 bytes. All earlier downloads are preserved.
