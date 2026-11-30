@@ -5,13 +5,14 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 
-const output = path.resolve(process.argv[2] || '/tmp/gold-dust-caravan-3d.zip');
+const output = path.resolve(process.argv[2] || '/tmp/raw-gold-caravan-3d.zip');
 const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'gold-cargo-pack-'));
 try {
   await fs.cp('web/public/models/gold-cargo', staging, { recursive: true });
-  // The MP4 and animated GLBs retain the full tour/actions. The redundant GIF
-  // is published separately so the complete models fit in the one 30 MB ZIP.
+  // The local 3D viewer plays every full action clip. Recorded MP4/GIF tours
+  // are published separately to retain all models and textures below 30 MB.
   await fs.unlink(staging + '/gold-cargo-animation.gif');
+  await fs.unlink(staging + '/gold-cargo-animation.mp4');
   const visible = (data) => {
     for (let i = 0; i < data.length; i += 4)
       if (data[i + 3] === 0) data.fill(0, i, i + 3);
@@ -39,36 +40,33 @@ try {
     staging + '/VIEW-INTEGRITY.json',
     JSON.stringify({ format: 'lossless WebP', views }, null, 2) + '\n',
   );
-  for (const name of [
+  const previews = [
     'gold-cargo-scene',
     'elephant-reference-match',
     'gold-overflow-detail',
     'gold-dust-detail',
-  ]) {
+    'raw-gold-detail',
+  ];
+  for (const name of previews) {
     await sharp(staging + '/' + name + '.png')
       .resize({ width: 960, withoutEnlargement: true })
-      .jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
-      .toFile(staging + '/' + name + '.jpg');
+      .webp({ quality: 88, effort: 6 })
+      .toFile(staging + '/' + name + '.webp');
     await fs.unlink(staging + '/' + name + '.png');
   }
-  const readme = await fs.readFile(staging + '/README.md', 'utf8');
+  let readme = await fs.readFile(staging + '/README.md', 'utf8');
+  for (const name of previews)
+    readme = readme.replaceAll(name + '.png', name + '.webp');
   await fs.writeFile(
     staging + '/README.md',
-    readme
-      .replaceAll('gold-cargo-scene.png', 'gold-cargo-scene.jpg')
-      .replaceAll(
-        'elephant-reference-match.png',
-        'elephant-reference-match.jpg',
-      )
-      .replaceAll('gold-overflow-detail.png', 'gold-overflow-detail.jpg')
-      .replaceAll('gold-dust-detail.png', 'gold-dust-detail.jpg') +
-      '\nScene images in this ZIP are compact JPEG previews. Transparent directions use lossless WebP with verified visible pixel hashes in VIEW-INTEGRITY.json. Original full-resolution PNG renders remain in the repository.\n',
+    readme +
+      '\nScene images in this ZIP are compact WebP previews. Transparent directions use lossless WebP with verified visible pixel hashes in VIEW-INTEGRITY.json. Original full-resolution PNG renders remain in the repository.\n',
   );
   await fs.mkdir(staging + '/reference', { recursive: true });
   await sharp('art/sprites/source/gold-cargo/elephant-reference-study.png')
     .resize({ width: 1024 })
-    .jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
-    .toFile(staging + '/reference/elephant-design-study.jpg');
+    .webp({ quality: 88, effort: 6 })
+    .toFile(staging + '/reference/elephant-design-study.webp');
   const files = [
     'packages/shared/gold-cargo.ts',
     'packages/shared/gold-cargo.test.ts',
@@ -149,7 +147,7 @@ try {
   );
   await fs.appendFile(
     staging + '/README.md',
-    '\nThe two large source-art masters are packed as lossless, full-resolution WebP. SOURCE-ART-INTEGRITY.json verifies every decoded RGBA byte and records the original PNG hashes. All runtime textures remain unchanged PNGs. Original PNG masters remain in the repository; source scripts target that checkout. The HD animation is published separately; the included MP4 is a smaller preview of the same full sequence.\n',
+    '\nThe two large source-art masters are packed as lossless, full-resolution WebP. SOURCE-ART-INTEGRITY.json verifies every decoded RGBA byte and records the original PNG hashes. All runtime textures remain unchanged PNGs. Original PNG masters remain in the repository; source scripts target that checkout. All full animation clips and the local animated 3D viewer are included. The recorded MP4 and GIF tours are separate downloads.\n',
   );
   execFileSync(
     'python3',

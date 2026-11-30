@@ -127,6 +127,10 @@ const descriptions = {
     'Full canvas and leather sacks, rolled openings, tied necks, granular gold-dust heaps and a shallow brass measuring scoop.',
   'gold-dust-collection':
     'The gold-dust collection: stitched leather purses, larger tied and open sacks, small settled powder spills and a brass scoop.',
+  'raw-gold':
+    'A leather sack heaped with irregular natural gold nuggets, loose pieces and larger gold-bearing quartz and ore chunks.',
+  'raw-gold-collection':
+    'Rough natural gold beside filled pouches and sacks: rounded nuggets, metallic seams in quartz and loose ground piles.',
 };
 const action = document.getElementById('action');
 let followed = null;
@@ -270,12 +274,14 @@ async function loadModel(name) {
   document.getElementById('download').href = [
     'procession-scene',
     'gold-dust-collection',
+    'raw-gold-collection',
   ].includes(name)
     ? 'manifest.json'
     : name + '.glb';
   document.getElementById('download').textContent = [
     'procession-scene',
     'gold-dust-collection',
+    'raw-gold-collection',
   ].includes(name)
     ? 'View the asset inventory'
     : 'Download selected 3D asset';

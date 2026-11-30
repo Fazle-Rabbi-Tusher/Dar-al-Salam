@@ -11,6 +11,8 @@ export type CargoMaterial =
   | 'wood'
   | 'gold'
   | 'gold-dust'
+  | 'raw-gold'
+  | 'ore'
   | 'canvas'
   | 'rope'
   | 'ivory'
@@ -31,6 +33,7 @@ export const CARGO_PROPS = [
   'gold-ewer',
   'gold-pouches',
   'gold-dust-sacks',
+  'raw-gold',
   'rolled-carpets',
   'water-skins',
   'rope-coils',
@@ -120,6 +123,14 @@ function tint(c: string, n: number) {
   );
 }
 function sample(material: CargoMaterial, u: number, v: number): string {
+  if (material === 'raw-gold' || material === 'ore') {
+    const n = Math.sin(u * 913.7 + v * 619.3) * 14919.37;
+    const palette =
+      material === 'raw-gold'
+        ? ['#bd8d31', '#c99939', '#d6a643', '#dfb451', '#cd9d3e']
+        : ['#aea48d', '#d1c8af', '#938773', '#776a56', '#c0b299'];
+    return palette[Math.floor((n - Math.floor(n)) * palette.length)];
+  }
   if (material === 'gold-dust') {
     const grain = Math.sin(u * 1491.7 + v * 7927.3) * 43758.5453;
     return ['#bc8f36', '#c99b40', '#d4ac50', '#e1bd65'][
@@ -170,7 +181,7 @@ function face(
     color: color || sample(material, 0.3, 0.4),
     cargoMaterial: material,
     finish:
-      material === 'gold' || material === 'gold-dust'
+      material === 'gold' || material === 'gold-dust' || material === 'raw-gold'
         ? 'gold'
         : material === 'gold-cloth'
           ? 'brocade'
@@ -563,6 +574,106 @@ function rimCoins(out: CargoFace[], y: number, radius: number, ellipse = 1) {
       );
     }
 }
+/** Closed irregular nodules, with embedded metallic patches on quartz ore. */
+function rawNugget(
+  out: CargoFace[],
+  at: V,
+  size: V,
+  seed: number,
+  ore = false,
+) {
+  const sectors = ore ? 18 : 16,
+    rings = ore ? 12 : 10;
+  const grid = Array.from({ length: rings + 1 }, (_, j) =>
+    Array.from({ length: sectors }, (_, i): V => {
+      const a = (i * TAU) / sectors + seed * 0.31,
+        b = (j * Math.PI) / rings,
+        t = Math.sin(b),
+        lobe =
+          1 +
+          0.24 * Math.sin(a * 3 + seed) * t * t +
+          0.14 * Math.cos(a * 5 + b * 2 + seed) * t +
+          0.07 * Math.sin(a * 7 - b * 4 + seed) * t * t;
+      return [
+        Math.cos(a) * t * size[0] * lobe,
+        Math.cos(b) * size[1] * (1 + Math.sin(b * 3 + seed) * t * 0.1),
+        Math.sin(a) * t * size[2] * lobe,
+      ];
+    }),
+  );
+  const bottom = Math.min(...grid.flat().map((p) => p[1]));
+  const point = (j: number, i: number) =>
+    add(at, [
+      grid[j][i % sectors][0],
+      grid[j][i % sectors][1] - bottom,
+      grid[j][i % sectors][2],
+    ]);
+  const normal = (j: number, i: number): V => {
+    if (j === 0) return [0, 1, 0];
+    if (j === rings) return [0, -1, 0];
+    return unit(
+      cross(
+        sub(point(j, (i + 1) % sectors), point(j, (i + sectors - 1) % sectors)),
+        sub(point(j + 1, i), point(j - 1, i)),
+      ),
+    );
+  };
+  for (let j = 0; j < rings; j++)
+    for (let i = 0; i < sectors; i++) {
+      const a = (i * TAU) / sectors + seed * 0.31,
+        b = ((j + 0.5) * Math.PI) / rings,
+        metal =
+          !ore || Math.sin(a * 2 + b * 3 + seed) * Math.cos(b * 2 - a) > 0.38,
+        material = metal ? 'raw-gold' : 'ore';
+      const color = sample(material, (i + seed * 0.31) / sectors, j / rings);
+      if (j !== 0)
+        face(
+          out,
+          [point(j, i), point(j, i + 1), point(j + 1, i)],
+          material,
+          color,
+          ore ? undefined : [normal(j, i), normal(j, i + 1), normal(j + 1, i)],
+        );
+      if (j !== rings - 1)
+        face(
+          out,
+          [point(j, i + 1), point(j + 1, i + 1), point(j + 1, i)],
+          material,
+          color,
+          ore
+            ? undefined
+            : [normal(j, i + 1), normal(j + 1, i + 1), normal(j + 1, i)],
+        );
+    }
+}
+function rawHeap(
+  out: CargoFace[],
+  at: V,
+  rx: number,
+  rz: number,
+  count: number,
+  scale = 1,
+) {
+  // The lowest layer rests on its support; the upper tier settles into it.
+  for (let layer = 0; layer < 2; layer++) {
+    const n = Math.ceil(count * (layer ? 0.48 : 1));
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.399963 + layer * 0.7,
+        r = Math.sqrt((i + 0.25) / n) * (layer ? 0.63 : 1),
+        s = scale * (0.85 + (i % 5) * 0.13);
+      rawNugget(
+        out,
+        add(at, [
+          Math.sin(a) * rx * r,
+          layer * scale * 1.2,
+          Math.cos(a) * rz * r,
+        ]),
+        [s * 1.25, s * 0.72, s],
+        i + layer * 73,
+      );
+    }
+  }
+}
 function goldDust(out: CargoFace[], at: V, radii: V, grains = 150) {
   const [rx, height, rz] = radii;
   const edge = (a: number) =>
@@ -616,6 +727,7 @@ function dustBag(
   size: V,
   material: 'leather' | 'canvas',
   open: boolean,
+  filling: 'dust' | 'nuggets' = 'dust',
 ) {
   const [width, height, depth] = size,
     profile = [
@@ -705,7 +817,16 @@ function dustBag(
         5,
       );
   }
-  if (open)
+  if (open && filling === 'nuggets')
+    rawHeap(
+      out,
+      add(at, [0, height * 0.93, 0]),
+      width * 0.52,
+      depth * 0.52,
+      26,
+      0.9,
+    );
+  else if (open)
     goldDust(
       out,
       add(at, [0, height * 0.985, 0]),
@@ -1019,6 +1140,23 @@ export function cargoPropFaces(id: string): CargoFace[] {
         'gold',
         8,
       );
+    } else if (id === 'raw-gold') {
+      dustBag(out, [-16, 0, -2], [8.4, 17, 7], 'leather', true, 'nuggets');
+      rawHeap(out, [-9, 0.04, 16], 12, 9, 40, 1.25);
+      rawNugget(out, [8, 0.04, -2], [8, 5.6, 6.4], 11, true);
+      rawNugget(out, [23, 0.04, 5], [5.7, 4.2, 5.2], 29, true);
+      rawNugget(out, [13, 0.04, 15], [3.7, 2.1, 2.9], 6);
+      rawNugget(out, [21, 0.04, 18], [2.7, 1.7, 2.3], 4);
+      for (let i = 0; i < 18; i++) {
+        const a = i * 2.399963,
+          r = Math.sqrt((i + 0.5) / 18);
+        rawNugget(
+          out,
+          [5 + Math.sin(a) * 24 * r, 0.04, 20 + Math.cos(a) * 7 * r],
+          [0.65 + (i % 3) * 0.25, 0.48, 0.7],
+          i + 100,
+        );
+      }
     } else if (id === 'rolled-carpets') {
       for (let i = 0; i < 3; i++) {
         const x = (i - 1) * 9;
@@ -2719,6 +2857,18 @@ export function nativeCargoActors(frame: number): RigNode {
     'elephant-and-gold-cargo',
     undefined,
     [0, 0, 0],
-    [cargoElephant(frame, { rest: true }), left, right],
+    [
+      cargoElephant(frame, { rest: true }),
+      left,
+      right,
+      cargoNode(
+        'raw-gold-cargo',
+        cargoPropFaces('raw-gold'),
+        [120, 0, 334],
+        [],
+        undefined,
+        [0.9, 0.9, 0.9],
+      ),
+    ],
   );
 }

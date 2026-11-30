@@ -179,6 +179,13 @@ extracted from an attached document. New explicit owner instructions override th
   rougher powder reflections than the coins. Retain the approved elephant,
   existing actions, original texture PNGs and the one-ZIP limit.
 
+- **More raw gold (30 November 2026):** add visibly unrefined gold beside the
+  coins and dust: uneven rounded nuggets, larger natural nodules, gold-bearing
+  rock, a nugget-filled leather sack and loose ground piles. Use actual 3D
+  volume, rough metallic highlights and the existing realistic pixel-art
+  materials. Preserve the approved animals, earlier treasure, actions and
+  the complete single-ZIP limit.
+
 ## Reference locations
 
 The four examples under this skill's `assets/` directory are portable original

@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 
 const out = 'web/public/models/gold-cargo';
-const hdOutput = process.env.CARGO_HD_OUTPUT || '/tmp/gold-dust-caravan-hd.mp4';
+const hdOutput = process.env.CARGO_HD_OUTPUT || '/tmp/raw-gold-caravan-hd.mp4';
 const frames = '.playwright/gold-cargo-frames';
 await fs.rm(frames, { recursive: true, force: true });
 await fs.mkdir(frames, { recursive: true });
@@ -69,6 +69,7 @@ try {
       'treasury-collection',
       'gold-pouches',
       'gold-dust-sacks',
+      'raw-gold',
     ].includes(id);
     for (const angle of detailed
       ? ['front', 'rear', 'left', 'isometric']
@@ -141,6 +142,16 @@ try {
     out + '/gold-dust-detail.png',
     Buffer.from(dust.split(',')[1], 'base64'),
   );
+  await load('raw-gold-collection');
+  const raw = await page.evaluate(() => {
+    const v = window.__goldCargo;
+    v.angle('isometric');
+    return v.renderer.domElement.toDataURL('image/png');
+  });
+  await fs.writeFile(
+    out + '/raw-gold-detail.png',
+    Buffer.from(raw.split(',')[1], 'base64'),
+  );
   await load('procession-scene');
   await page.setViewportSize({ width: 1280, height: 960 });
   await page.evaluate(() => {
@@ -172,7 +183,7 @@ try {
     ['elephant-loaded', 120, 'Walk', 0],
     ['camel-loaded', 72, 'Walk', 1],
     ['treasury-collection', 72, 'Rest', 0],
-    ['gold-dust-collection', 96, 'Rest', 0],
+    ['raw-gold-collection', 96, 'Rest', 0],
     ['procession-scene', 120, 'Rest', 0.1],
   ];
   let count = 0;

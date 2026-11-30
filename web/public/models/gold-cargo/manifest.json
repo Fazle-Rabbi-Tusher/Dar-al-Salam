@@ -1,6 +1,6 @@
 {
   "format": "glTF 2.0 binary",
-  "revision": "gold-dust-v4",
+  "revision": "raw-gold-v5",
   "units": "meters",
   "ticksPerSecond": 12,
   "loopTicks": 240,
@@ -138,6 +138,17 @@
       "file": "gold-dust-sacks.glb",
       "bytes": 890584,
       "sha256": "88ff24884ab26a2f6c60cb056eea3f82a0f51d4012e41a51e6e09b92885b16cc",
+      "nodes": 3,
+      "animations": [],
+      "animationTracks": 0,
+      "duration": 0,
+      "geometryEncoding": "KHR_mesh_quantization; no external decoder"
+    },
+    {
+      "id": "raw-gold",
+      "file": "raw-gold.glb",
+      "bytes": 1621596,
+      "sha256": "791716423f227c94a6e4f3744e29f90b0b78aec516bbb87c24c475a6b0ba91aa",
       "nodes": 3,
       "animations": [],
       "animationTracks": 0,

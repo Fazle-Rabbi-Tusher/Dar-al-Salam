@@ -55,6 +55,7 @@ export function caravanSurface(face: RigFace & { cargoMaterial?: string }) {
     tile: name ? names.indexOf(name) : -1,
     clamp: name?.includes('face') ? 1 : 0,
     dust: face.cargoMaterial === 'gold-dust',
+    rawGold: face.cargoMaterial === 'raw-gold',
     tint: [1, 3, 5].map((i) => parseInt(tint.slice(i, i + 2), 16) / 255),
   };
 }

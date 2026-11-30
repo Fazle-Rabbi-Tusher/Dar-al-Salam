@@ -119,18 +119,22 @@ export class RiggedCaravan {
             finish.push(
               material.dust
                 ? 0.86
-                : f.finish === 'gold'
-                  ? 0.24
-                  : f.finish === 'face' || f.finish === 'skin'
-                    ? 0.56
-                    : 0.88,
+                : material.rawGold
+                  ? 0.55
+                  : f.finish === 'gold'
+                    ? 0.24
+                    : f.finish === 'face' || f.finish === 'skin'
+                      ? 0.56
+                      : 0.88,
               material.dust
                 ? 0.6
-                : f.finish === 'gold'
-                  ? 0.92
-                  : f.finish === 'brocade'
-                    ? 0.16
-                    : 0,
+                : material.rawGold
+                  ? 0.9
+                  : f.finish === 'gold'
+                    ? 0.92
+                    : f.finish === 'brocade'
+                      ? 0.16
+                      : 0,
               f.finish ? 1 : 0,
             );
             joints.push(joint);

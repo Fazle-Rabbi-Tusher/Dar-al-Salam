@@ -19,6 +19,7 @@ export async function createGoldCargo({
     ...manifest.people.map((id) => 'people/' + id),
     'procession-scene',
     'gold-dust-collection',
+    'raw-gold-collection',
   ];
   if (!allowed.includes(variant)) throw Error('Unknown cargo model');
   const root = new T.Group();
@@ -128,6 +129,8 @@ export async function createGoldCargo({
       ['coin-hoard', [2.3, 0, 4.5], -0.15, 0.9, 'still', ''],
       ['gold-ingots', [3.7, 0, 4.3], 0.15, 0.9, 'still', ''],
       ['gold-dust-sacks', [4.8, 0, 1.2], 0.1, 1, 'still', ''],
+      ['raw-gold', [-4.2, 0, 4.9], 0.12, 1.2, 'still', ''],
+      ['raw-gold', [4.4, 0, 4.9], -0.2, 0.7, 'still', ''],
       ['people/mansa-musa-mounted', [0, 0, 0.8], 0, 1.2, 'still', ''],
       ['people/overhead-gold-bearer', [-0.8, 0, 3.5], 0, 1, 'still', ''],
       ['people/paired-chest-carriers', [1.8, 0, -1.2], 0, 1, 'still', ''],
@@ -144,6 +147,12 @@ export async function createGoldCargo({
         .filter((e) => e.holder.name.startsWith('people/'))
         .map(replaceLoads),
     );
+  } else if (variant === 'raw-gold-collection') {
+    await Promise.all([
+      instance('raw-gold', [0, 0, 0.45], 0, 1.25, 'still', ''),
+      instance('gold-dust-sacks', [-1.3, 0, -0.35], -0.08, 1, 'still', ''),
+      instance('gold-pouches', [1.05, 0, 0.05], 0.1, 1.1, 'still', ''),
+    ]);
   } else if (variant === 'gold-dust-collection') {
     await Promise.all([
       instance('gold-dust-sacks', [-0.25, 0, 0], -0.08, 1, 'still', ''),

@@ -44,7 +44,7 @@ describe('the loaded elephant and detailed gold cargo', () => {
       manifest = JSON.parse(readFileSync(folder + 'manifest.json', 'utf8'));
     expect(manifest.models).toHaveLength(CARGO_PROPS.length + 3);
     expect(manifest.people).toHaveLength(10);
-    expect(manifest.revision).toBe('gold-dust-v4');
+    expect(manifest.revision).toBe('raw-gold-v5');
     for (const texture of manifest.textures) {
       const bytes = readFileSync(folder + texture.file);
       expect(bytes.length).toBe(texture.bytes);
@@ -79,6 +79,16 @@ describe('the loaded elephant and detailed gold cargo', () => {
             material.pbrMetallicRoughness?.baseColorTexture,
           ).toBeUndefined();
       expect(json.buffers.every((b: { uri?: string }) => !b.uri)).toBe(true);
+      if (m.id === 'raw-gold') {
+        const metal = json.materials.find((material: { name: string }) =>
+          material.name.startsWith('raw-gold:'),
+        );
+        const rock = json.materials.find((material: { name: string }) =>
+          material.name.startsWith('ore:'),
+        );
+        expect(metal.pbrMetallicRoughness.metallicFactor).toBeGreaterThan(0.8);
+        expect(rock.pbrMetallicRoughness.metallicFactor).toBe(0);
+      }
       if (m.id.endsWith('-loaded'))
         expect(m.animations).toEqual(['Walk', 'Rest']);
     }
@@ -180,6 +190,38 @@ describe('the loaded elephant and detailed gold cargo', () => {
         ),
       ).toBe(true);
   });
+  it('models grounded natural nuggets, gold-bearing rock and a filled leather sack', () => {
+    const faces = [...rigMatrices(cargoPropRig('raw-gold')).values()].flatMap(
+      (v) => v.node.faces || [],
+    ) as CargoFace[];
+    for (const material of ['raw-gold', 'ore', 'leather'])
+      expect(faces.some((f) => f.cargoMaterial === material)).toBe(true);
+    const points = faces.flatMap((f) => f.points);
+    expect(Math.min(...points.map((p) => p[1]))).toBeGreaterThanOrEqual(-1e-6);
+    expect(
+      faces.some(
+        (f) =>
+          f.cargoMaterial === 'raw-gold' && f.points.some((p) => p[1] > 17),
+      ),
+    ).toBe(true);
+    expect(
+      faces.some(
+        (f) =>
+          f.cargoMaterial === 'raw-gold' && f.points.some((p) => p[1] < 0.1),
+      ),
+    ).toBe(true);
+    expect(
+      faces.some(
+        (f) => f.cargoMaterial === 'ore' && f.points.some((p) => p[1] > 7),
+      ),
+    ).toBe(true);
+    for (const t of [0, 127.5, 240])
+      expect(
+        [...rigMatrices(nativeCargoActors(t)).keys()].some((key) =>
+          key.endsWith('/raw-gold-cargo'),
+        ),
+      ).toBe(true);
+  });
   it('plants support feet in world space while the walking animal turns', () => {
     for (const [build, prefix, cycles, offset] of [
       [cargoElephant, 'elephant-foot-', 10, 0.25],
@@ -235,6 +277,7 @@ describe('the loaded elephant and detailed gold cargo', () => {
   });
   it('models the small visible details as solid, finite surfaces with separate materials', () => {
     const used = new Set<string>();
+    const invalid: string[] = [];
     let faces = 0;
     for (const id of CARGO_PROPS) {
       const model = rigMatrices(cargoPropRig(id));
@@ -242,13 +285,15 @@ describe('the loaded elephant and detailed gold cargo', () => {
         for (const f of (item.node.faces || []) as CargoFace[]) {
           faces++;
           used.add(f.cargoMaterial);
-          expect(f.points.every((p) => p.every(Number.isFinite))).toBe(true);
-          expect(
-            f.normals?.every((n) => n.every(Number.isFinite)) ?? true,
-          ).toBe(true);
+          if (
+            !f.points.every((p) => p.every(Number.isFinite)) ||
+            !(f.normals?.every((n) => n.every(Number.isFinite)) ?? true)
+          )
+            invalid.push(id + ':' + faces);
         }
     }
     expect(faces).toBeGreaterThan(10000);
+    expect(invalid).toEqual([]);
     for (const material of [
       'gold',
       'wicker',

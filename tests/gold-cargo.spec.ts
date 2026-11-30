@@ -127,6 +127,8 @@ test('the assembled caravan includes detailed loads, people and individually ins
     'gold-pouches',
     'gold-dust-sacks',
     'gold-dust-collection',
+    'raw-gold',
+    'raw-gold-collection',
     'procession-scene',
   ]) {
     await page.evaluate(async (name) => {
@@ -157,6 +159,7 @@ test('the assembled caravan includes detailed loads, people and individually ins
       chest: !!root.getObjectByName('detailed-shared-treasure-chest'),
       oldBowl: root.getObjectByName('overhead-gold-bowl')?.visible,
       dustSacks: !!root.getObjectByName('gold-dust-sacks-placement'),
+      rawGold: !!root.getObjectByName('raw-gold-placement'),
     };
   });
   expect(scene).toEqual({
@@ -167,6 +170,7 @@ test('the assembled caravan includes detailed loads, people and individually ins
     chest: true,
     oldBowl: false,
     dustSacks: true,
+    rawGold: true,
   });
   expect(errors).toEqual([]);
 });

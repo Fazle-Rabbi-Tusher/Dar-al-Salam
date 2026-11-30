@@ -2,8 +2,8 @@
   "frames": 480,
   "fps": 24,
   "seconds": 20,
-  "directions": 36,
-  "revision": "gold-dust-v4",
+  "directions": 40,
+  "revision": "raw-gold-v5",
   "source": "Actual articulated GLBs recorded in the local Three.js renderer",
   "errors": []
 }
