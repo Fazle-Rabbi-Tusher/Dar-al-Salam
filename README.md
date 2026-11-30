@@ -217,3 +217,31 @@ actual articulated models. PNG previews render those same meshes. The older
 design study remains clearly labelled as reference artwork. The GIF is
 published separately. The complete ZIP is 29,433,532
 bytes, strictly below 30,000,000 bytes. All earlier downloads are preserved.
+
+## Leather pouches, sacks and gold dust
+
+[Complete ZIP — 29.87 MB](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-dust-caravan-3d.zip) · [HD actual-model animation](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-dust-caravan-hd.mp4) · [Gold-dust close-up](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-dust-detail.png) · [Complete scene](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-dust-caravan-scene.png) · [Treasury](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-dust-treasury.png)
+
+Open and tied leather pouches have stitched seams, drawstrings and soft
+rolled openings. Larger canvas and leather sacks expose actual granular
+metallic gold dust, settled powder heaps and small scattered grains. A brass
+measuring scoop sits beside the sacks. The dust is rougher than the coins;
+original leather and linen PNGs provide the bag surfaces. The full collection
+also appears in the native treasury and travel equipment. The approved
+animal designs and all existing actions are retained.
+
+The one ZIP contains eighteen cargo/animal GLBs and ten figure/rig GLBs,
+all unchanged full-resolution PNG runtime textures and normal maps, local
+viewer and component, all action clips, a complete twenty-second smaller
+MP4, source code and losslessly packed full-resolution source artwork,
+transparent lossless WebP directions and compact actual-render JPEGs.
+The gold-dust collection combines both independently reusable bag assets.
+Keep the model folders and textures together. Pixel and file integrity
+manifests are included. No authored mesh is decimated during optimization.
+
+The separate HD recording is 960 by 720, 24 fps and twenty seconds, including
+walking animals, the treasury, the dust collection and the giving scene.
+Full-resolution PNGs render the same actual meshes. The older design study
+is clearly identified as reference artwork. The GIF is published separately.
+The complete ZIP is 29,866,502 bytes, strictly below
+30,000,000 bytes. All earlier downloads are preserved.
