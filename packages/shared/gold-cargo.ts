@@ -10,6 +10,8 @@ export type CargoMaterial =
   | 'brocade'
   | 'wood'
   | 'gold'
+  | 'gold-dust'
+  | 'canvas'
   | 'rope'
   | 'ivory'
   | 'leather'
@@ -28,6 +30,7 @@ export const CARGO_PROPS = [
   'gold-urn',
   'gold-ewer',
   'gold-pouches',
+  'gold-dust-sacks',
   'rolled-carpets',
   'water-skins',
   'rope-coils',
@@ -99,6 +102,7 @@ const bases: Partial<Record<CargoMaterial, string>> = {
   camel: '#b38a58',
   horse: '#302b26',
   eye: '#171613',
+  canvas: '#b49565',
 };
 function tint(c: string, n: number) {
   return (
@@ -116,6 +120,12 @@ function tint(c: string, n: number) {
   );
 }
 function sample(material: CargoMaterial, u: number, v: number): string {
+  if (material === 'gold-dust') {
+    const grain = Math.sin(u * 1491.7 + v * 7927.3) * 43758.5453;
+    return ['#bc8f36', '#c99b40', '#d4ac50', '#e1bd65'][
+      Math.floor((grain - Math.floor(grain)) * 4)
+    ];
+  }
   const fine = refinedMaps as Record<
     string,
     { width: number; height: number; pixels: string[] }
@@ -126,7 +136,9 @@ function sample(material: CargoMaterial, u: number, v: number): string {
         ? 'camel'
         : material === 'gold-cloth'
           ? 'gold'
-          : material
+          : material === 'canvas'
+            ? 'linen'
+            : material
     ] ||
     maps[
       material === 'ivory' || material === 'eye'
@@ -158,7 +170,7 @@ function face(
     color: color || sample(material, 0.3, 0.4),
     cargoMaterial: material,
     finish:
-      material === 'gold'
+      material === 'gold' || material === 'gold-dust'
         ? 'gold'
         : material === 'gold-cloth'
           ? 'brocade'
@@ -551,6 +563,177 @@ function rimCoins(out: CargoFace[], y: number, radius: number, ellipse = 1) {
       );
     }
 }
+function goldDust(out: CargoFace[], at: V, radii: V, grains = 150) {
+  const [rx, height, rz] = radii;
+  const edge = (a: number) =>
+    1 + 0.09 * Math.sin(a * 5 + 0.4) + 0.045 * Math.sin(a * 11);
+  const top = (angle: number, r: number): V => [
+    at[0] + Math.sin(angle) * r * rx * edge(angle),
+    at[1] +
+      height * Math.max(0, 1 - r * r) ** 1.45 +
+      Math.sin(angle * 37 + r * 71) * r * Math.max(0, 1 - r) * 0.07,
+    at[2] + Math.cos(angle) * r * rz * edge(angle),
+  ];
+  surface(
+    out,
+    (u, v) => top(u * TAU, Math.sqrt(Math.max(0, v))),
+    48,
+    22,
+    'gold-dust',
+    (u, v) => [u * 5, v * 5],
+  );
+  for (let i = 0; i < grains; i++) {
+    const a = i * 2.399963,
+      r =
+        at[1] < 0.15 && i % 4 === 0
+          ? 1.02 + (i % 11) * 0.028
+          : Math.sqrt((i + 0.3) / grains) * 0.98,
+      p = top(a, r),
+      size = 0.055 + (i % 5) * 0.019,
+      vertices: V[] = [
+        add(p, [-size, 0, -size * 0.6]),
+        add(p, [size, 0, -size * 0.4]),
+        add(p, [0, 0, size]),
+        add(p, [size * 0.2, size * 0.9, 0]),
+      ];
+    for (const ids of [
+      [0, 1, 3],
+      [1, 2, 3],
+      [2, 0, 3],
+      [2, 1, 0],
+    ])
+      face(
+        out,
+        ids.map((j) => vertices[j]),
+        'gold-dust',
+        i % 9 ? '#d9ad4c' : '#f1d37d',
+      );
+  }
+}
+function dustBag(
+  out: CargoFace[],
+  at: V,
+  size: V,
+  material: 'leather' | 'canvas',
+  open: boolean,
+) {
+  const [width, height, depth] = size,
+    profile = [
+      [0, 0.05],
+      [0.04, 0.62],
+      [0.2, 0.94],
+      [0.47, 1],
+      [0.7, 0.87],
+      [0.9, open ? 0.68 : 0.28],
+      [1, open ? 0.65 : 0.17],
+      [1.02, open ? 0.57 : 0.02],
+      [0.84, open ? 0.5 : 0.01],
+    ];
+  const bodyAt = (u: number, v: number): V => {
+    const [y, r] = spline(profile, v),
+      a = u * TAU,
+      fold =
+        1 +
+        Math.sin(a * (material === 'leather' ? 7 : 11) + v * 4) *
+          (material === 'leather' ? 0.085 : 0.055) *
+          Math.sin(v * Math.PI);
+    return [
+      at[0] + Math.sin(a) * r * width * fold,
+      at[1] +
+        Math.max(0, y) * height +
+        Math.sin(a * 3 + 0.5) * height * 0.024 * Math.sin(v * Math.PI) ** 2,
+      at[2] + Math.cos(a) * r * depth * fold,
+    ];
+  };
+  surface(out, bodyAt, 40, 28, material, (u, v) => [u * 1.5, v * 1.2]);
+  const neck = open ? 0.65 : 0.2;
+  if (open)
+    sweep(
+      out,
+      Array.from({ length: 41 }, (_, i) => bodyAt(i / 40, 6 / 8)),
+      0.25,
+      material,
+      6,
+    );
+  else
+    ring(
+      out,
+      add(at, [0, height * 0.98, 0]),
+      width * neck,
+      depth * neck,
+      0.18,
+      'rope',
+      28,
+    );
+  // Pale hand stitching follows both side seams of the hide or canvas.
+  for (const side of [-1, 1])
+    for (let i = 0; i < 9; i++) {
+      const y = height * (0.14 + i * 0.073),
+        r = 0.76 + 0.22 * Math.sin((y / height) * Math.PI),
+        x = at[0] + side * width * r;
+      sweep(
+        out,
+        [
+          [x, at[1] + y, at[2] - 0.18],
+          [x + side * 0.08, at[1] + y + height * 0.025, at[2] + 0.18],
+        ],
+        0.065,
+        'rope',
+        3,
+      );
+    }
+  for (const side of [-1, 1]) {
+    const x = side * width * neck;
+    sweep(
+      out,
+      [
+        add(at, [x, height * 0.97, 0]),
+        add(at, [x + side * 1.2, height * 0.8, depth * 0.2]),
+        add(at, [x + side * 0.5, height * 0.64, depth * 0.42]),
+      ],
+      0.13,
+      'rope',
+      5,
+    );
+    if (open)
+      sphere(
+        out,
+        add(at, [x, height * 0.96, depth * 0.1]),
+        [0.23, 0.3, 0.18],
+        'gold',
+        8,
+        5,
+      );
+  }
+  if (open)
+    goldDust(
+      out,
+      add(at, [0, height * 0.985, 0]),
+      [width * 0.55, height * 0.14, depth * 0.55],
+      material === 'canvas' ? 230 : 120,
+    );
+  else {
+    sphere(
+      out,
+      add(at, [0, height * 1.01, 0]),
+      [0.48, 0.4, 0.48],
+      'rope',
+      12,
+      8,
+    );
+    sweep(
+      out,
+      [
+        add(at, [0, height, 0]),
+        add(at, [width * 0.5, height * 0.9, depth * 0.1]),
+        add(at, [width * 0.7, height * 0.68, depth * 0.7]),
+      ],
+      0.15,
+      'rope',
+      5,
+    );
+  }
+}
 function vessel(out: CargoFace[], kind: 'urn' | 'ewer') {
   lathe(
     out,
@@ -800,21 +983,42 @@ export function cargoPropFaces(id: string): CargoFace[] {
     } else if (id === 'gold-urn' || id === 'gold-ewer')
       vessel(out, id === 'gold-urn' ? 'urn' : 'ewer');
     else if (id === 'gold-pouches') {
-      for (const [i, x] of [-8, 3, 10].entries()) {
-        sphere(out, [x, 4, 0], [5 + (i % 2), 4.3, 4], 'rope', 24, 16);
-        ring(out, [x, 7.8, 0], 1.8, 1.8, 0.45, 'leather', 20);
-        sweep(
-          out,
-          [
-            [x - 2, 8, 0],
-            [x - 1, 11, 0],
-            [x + 2, 11, 0],
-            [x + 2, 8, 0],
-          ],
-          0.3,
-          'rope',
-        );
-      }
+      dustBag(out, [-9, 0, -1], [5.7, 9.3, 4.7], 'leather', true);
+      dustBag(out, [3.5, 0, -3], [4.6, 10.2, 4], 'leather', false);
+      dustBag(out, [13.5, 0, 2], [4.3, 7.6, 3.9], 'leather', true);
+      goldDust(out, [-8, 0.035, 7], [5.4, 1.6, 3.7], 100);
+    } else if (id === 'gold-dust-sacks') {
+      dustBag(out, [-9, 0, 0], [9, 25, 8.3], 'canvas', true);
+      dustBag(out, [11, 0, -6], [8, 30, 7.4], 'canvas', false);
+      dustBag(out, [10, 0, 11], [7, 17, 6.6], 'leather', true);
+      goldDust(out, [-8, 0.035, 15], [12.5, 3.5, 7.3], 260);
+      // A shallow brass scoop holds a small measured portion of dust.
+      lathe(
+        out,
+        [
+          [0.06, 0.05],
+          [0.06, 1.4],
+          [0.46, 2.6],
+          [1.16, 3.4],
+          [1.26, 3.1],
+          [0.56, 2.2],
+          [0.36, 0.05],
+        ],
+        'gold',
+        24,
+      );
+      goldDust(out, [0, 1.0, 0], [2.5, 0.65, 2.5], 50);
+      sweep(
+        out,
+        [
+          [3, 0.8, 0],
+          [7, 1.1, 0],
+          [10, 1.2, 0],
+        ],
+        0.4,
+        'gold',
+        8,
+      );
     } else if (id === 'rolled-carpets') {
       for (let i = 0; i < 3; i++) {
         const x = (i - 1) * 9;
@@ -2440,6 +2644,7 @@ export function treasuryCollection(): RigNode {
   place('gold-ingots', [38, 0, 42], 0.92, -0.15);
   place('coin-hoard', [-36, 0, 49], 0.85, 0.18);
   place('gold-bowl', [1, 0, 50], 0.9);
+  place('gold-dust-sacks', [78, 0, 21], 0.82, -0.12);
   children.push(
     cargoNode(
       'gold-overflow-and-counted-stacks',
@@ -2500,6 +2705,14 @@ export function nativeCargoActors(frame: number): RigNode {
       cargoNode('rolled-rugs', cargoPropFaces('rolled-carpets')),
       cargoNode('water-skins', cargoPropFaces('water-skins'), [26, 0, 0]),
       cargoNode('gold-urn', cargoPropFaces('gold-urn'), [-24, 0, 0]),
+      cargoNode(
+        'gold-dust-sacks',
+        cargoPropFaces('gold-dust-sacks'),
+        [56, 0, 0],
+        [],
+        undefined,
+        [0.7, 0.7, 0.7],
+      ),
     ],
   );
   return cargoNode(

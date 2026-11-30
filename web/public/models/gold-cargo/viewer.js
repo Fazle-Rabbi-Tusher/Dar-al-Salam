@@ -120,7 +120,13 @@ const descriptions = {
   'camel-loaded':
     'An adult dromedary with loaded wicker panniers, a patterned rug, knotted straps, a nose harness and bells.',
   'treasury-collection':
-    'Open engraved chests, round coins, ingots, baskets, vessels, tied pouches, ropes and jewelry.',
+    'Overflowing chests, round coins, ingots, baskets, stitched leather pouches, filled gold-dust sacks, vessels and jewelry.',
+  'gold-pouches':
+    'Open and tied leather pouches with hand stitching, drawstrings, fine gold dust and a small settled spill.',
+  'gold-dust-sacks':
+    'Full canvas and leather sacks, rolled openings, tied necks, granular gold-dust heaps and a shallow brass measuring scoop.',
+  'gold-dust-collection':
+    'The gold-dust collection: stitched leather purses, larger tied and open sacks, small settled powder spills and a brass scoop.',
 };
 const action = document.getElementById('action');
 let followed = null;
@@ -261,12 +267,18 @@ async function loadModel(name) {
   radius = Math.max(size.x, size.y, size.z) * 1.82;
   document.getElementById('description').textContent =
     descriptions[name] || name.split('/').at(-1).replaceAll('-', ' ');
-  document.getElementById('download').href =
-    name === 'procession-scene' ? 'manifest.json' : name + '.glb';
-  document.getElementById('download').textContent =
-    name === 'procession-scene'
-      ? 'View the asset inventory'
-      : 'Download selected 3D asset';
+  document.getElementById('download').href = [
+    'procession-scene',
+    'gold-dust-collection',
+  ].includes(name)
+    ? 'manifest.json'
+    : name + '.glb';
+  document.getElementById('download').textContent = [
+    'procession-scene',
+    'gold-dust-collection',
+  ].includes(name)
+    ? 'View the asset inventory'
+    : 'Download selected 3D asset';
   angle('isometric');
   updateControls();
   status.hidden = true;

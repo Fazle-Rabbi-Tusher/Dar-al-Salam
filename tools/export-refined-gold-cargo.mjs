@@ -81,6 +81,9 @@ function materialFor(f) {
       base = '#a0b9d2';
     } else if (f.cargoMaterial === 'gold-cloth') {
       texture = 'gold';
+    } else if (f.cargoMaterial === 'canvas') {
+      texture = 'linen';
+      base = '#b49565';
     } else if (fine.has(f.cargoMaterial)) texture = f.cargoMaterial;
     else if (
       !f.cargoMaterial &&
@@ -96,16 +99,26 @@ function materialFor(f) {
       vertexColors: true,
       color: base,
       side: T.DoubleSide,
-      roughness: gold
-        ? 0.42
-        : finish === 'eye'
-          ? 0.2
-          : finish === 'ivory'
-            ? 0.5
-            : finish === 'skin' || finish === 'face'
-              ? 0.72
-              : 0.94,
-      metalness: gold ? 0.9 : finish === 'gold-cloth' ? 0.18 : 0,
+      roughness:
+        finish === 'gold-dust'
+          ? 0.86
+          : gold
+            ? 0.42
+            : finish === 'eye'
+              ? 0.2
+              : finish === 'ivory'
+                ? 0.5
+                : finish === 'skin' || finish === 'face'
+                  ? 0.72
+                  : 0.94,
+      metalness:
+        finish === 'gold-dust'
+          ? 0.6
+          : gold
+            ? 0.9
+            : finish === 'gold-cloth'
+              ? 0.18
+              : 0,
     });
     materialIds.set(key, materials.length);
     materials.push(material);
@@ -397,7 +410,7 @@ await fs.writeFile(
   JSON.stringify(
     {
       format: 'glTF 2.0 binary',
-      revision: 'gold-overflow-v3',
+      revision: 'gold-dust-v4',
       units: 'meters',
       ticksPerSecond: 12,
       loopTicks: 240,

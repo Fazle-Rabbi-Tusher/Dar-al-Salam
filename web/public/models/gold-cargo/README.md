@@ -1,6 +1,6 @@
 # The realistic gold caravan
 
-Seventeen cargo/animal models, ten refined figure/rig files, shared material
+Eighteen cargo/animal models, ten refined figure/rig files, shared material
 textures, an assembled giving scene, rendered directions, actual animation
 previews, source artwork/scripts and a reusable Three.js component.
 
@@ -29,13 +29,25 @@ extra ingots and full baskets. A wide treasury spill slopes from the open
 chest to loose coins on the floor. The ground spill stays with the stationary
 treasury; carried loads and the approved elephant design remain supported.
 
+The gold-dust edition includes open and tied stitched leather pouches, larger
+canvas and leather sacks, rolled openings, drawstrings, fine granular gold,
+small settled powder spills and a brass scoop. Select the gold-dust collection
+to inspect both assets together, or rotate each individual GLB. The native
+treasury and travel equipment also include the sacks.
+
 `gold-cargo-animation.mp4` records the actual models. `sprites/` contains
 transparent rendered directions; `gold-cargo-scene.png` shows the complete
 scene and `elephant-reference-match.png` shows the revised elephant.
 `gold-overflow-detail.png` shows the treasury and its larger coin spill.
+`gold-dust-detail.png` shows the leather pouches and sacks filled with dust.
 Both animals have full twenty-second Walk/Rest clips. The complete scene
 depicts a giving stop; individual people retain their own carrying and giving
 motions.
+
+The bundled MP4 is a compact 512 × 384 preview at 24 fps. The
+[960 × 720 HD recording](https://github.com/Fazle-Rabbi-Tusher/Dar-al-Salam/raw/refs/heads/downloads/world-designs-and-animation/gold-dust-caravan-hd.mp4)
+shows the same complete twenty-second sequence. The rotatable models and
+their full-resolution runtime textures are included in this folder.
 
 `GoldCargoComponent.js` exports `createGoldCargo({ variant, mode })` with
 `object3D`, `setFrame`, `setMode` and `dispose`. `manifest.json` records model

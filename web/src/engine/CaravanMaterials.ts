@@ -39,7 +39,10 @@ export function caravanSurface(face: RigFace & { cargoMaterial?: string }) {
       name = 'elephant';
       tint = '#a0b9d2';
     } else if (face.cargoMaterial === 'gold-cloth') name = 'gold';
-    else if (face.cargoMaterial && names.includes(face.cargoMaterial))
+    else if (face.cargoMaterial === 'canvas') {
+      name = 'linen';
+      tint = '#b49565';
+    } else if (face.cargoMaterial && names.includes(face.cargoMaterial))
       name = face.cargoMaterial;
     else if (
       !face.cargoMaterial &&
@@ -51,6 +54,7 @@ export function caravanSurface(face: RigFace & { cargoMaterial?: string }) {
   return {
     tile: name ? names.indexOf(name) : -1,
     clamp: name?.includes('face') ? 1 : 0,
+    dust: face.cargoMaterial === 'gold-dust',
     tint: [1, 3, 5].map((i) => parseInt(tint.slice(i, i + 2), 16) / 255),
   };
 }

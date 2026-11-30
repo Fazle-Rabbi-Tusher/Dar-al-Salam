@@ -27,7 +27,7 @@ const transform = (m: Float32Array, p: number[]) =>
 const distance = (a: number[], b: number[]) =>
   Math.hypot(...a.map((v, i) => v - b[i]));
 describe('the loaded elephant and detailed gold cargo', () => {
-  it('keeps anonymous assets, original material artwork and all seventeen model exports intact', () => {
+  it('keeps anonymous assets, original material artwork and all model exports intact', () => {
     const rules = JSON.parse(
       readFileSync('content/rules/never-depict.json', 'utf8'),
     );
@@ -42,9 +42,9 @@ describe('the loaded elephant and detailed gold cargo', () => {
     ).toBe(inventory.sha256);
     const folder = 'web/public/models/gold-cargo/',
       manifest = JSON.parse(readFileSync(folder + 'manifest.json', 'utf8'));
-    expect(manifest.models).toHaveLength(17);
+    expect(manifest.models).toHaveLength(CARGO_PROPS.length + 3);
     expect(manifest.people).toHaveLength(10);
-    expect(manifest.revision).toBe('gold-overflow-v3');
+    expect(manifest.revision).toBe('gold-dust-v4');
     for (const texture of manifest.textures) {
       const bytes = readFileSync(folder + texture.file);
       expect(bytes.length).toBe(texture.bytes);
@@ -147,6 +147,39 @@ describe('the loaded elephant and detailed gold cargo', () => {
       ).toBe(false);
     }
   });
+  it('shows actual granular dust in leather pouches and larger sacks, with grounded spills', () => {
+    for (const id of ['gold-pouches', 'gold-dust-sacks'] as const) {
+      const faces = [...rigMatrices(cargoPropRig(id)).values()].flatMap(
+        (v) => v.node.faces || [],
+      ) as CargoFace[];
+      const dust = faces.filter((f) => f.cargoMaterial === 'gold-dust');
+      expect(dust.length).toBeGreaterThan(1000);
+      const points = faces.flatMap((f) => f.points);
+      expect(Math.min(...points.map((p) => p[1]))).toBeGreaterThanOrEqual(
+        -1e-6,
+      );
+      expect(dust.some((f) => f.points.some((p) => p[1] < 0.15))).toBe(true);
+      expect(
+        dust.some((f) =>
+          f.points.some((p) => p[1] > (id === 'gold-pouches' ? 9 : 25)),
+        ),
+      ).toBe(true);
+      expect(faces.some((f) => f.cargoMaterial === 'leather' && f.uv)).toBe(
+        true,
+      );
+      expect(faces.some((f) => f.cargoMaterial === 'rope')).toBe(true);
+      if (id === 'gold-dust-sacks')
+        expect(faces.some((f) => f.cargoMaterial === 'canvas' && f.uv)).toBe(
+          true,
+        );
+    }
+    for (const t of [0, 127.5, 240])
+      expect(
+        [...rigMatrices(nativeCargoActors(t)).keys()].some((key) =>
+          key.includes('/gold-dust-sacks'),
+        ),
+      ).toBe(true);
+  });
   it('plants support feet in world space while the walking animal turns', () => {
     for (const [build, prefix, cycles, offset] of [
       [cargoElephant, 'elephant-foot-', 10, 0.25],
@@ -210,6 +243,9 @@ describe('the loaded elephant and detailed gold cargo', () => {
           faces++;
           used.add(f.cargoMaterial);
           expect(f.points.every((p) => p.every(Number.isFinite))).toBe(true);
+          expect(
+            f.normals?.every((n) => n.every(Number.isFinite)) ?? true,
+          ).toBe(true);
         }
     }
     expect(faces).toBeGreaterThan(10000);

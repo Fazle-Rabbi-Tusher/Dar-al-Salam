@@ -172,6 +172,13 @@ extracted from an attached document. New explicit owner instructions override th
   ingots, extra full containers and a grounded treasury spill. Preserve the
   supported moving loads, deterministic animation and existing delivery limit.
 
+- **Leather pouches and gold dust (30 November 2026):** add actual open and
+  tied leather pouches, larger canvas and leather sacks, exposed granular gold
+  dust, small settled spills and a measuring scoop beside the overflowing
+  treasure. Include stitched seams, drawstrings and rolled openings, with
+  rougher powder reflections than the coins. Retain the approved elephant,
+  existing actions, original texture PNGs and the one-ZIP limit.
+
 ## Reference locations
 
 The four examples under this skill's `assets/` directory are portable original

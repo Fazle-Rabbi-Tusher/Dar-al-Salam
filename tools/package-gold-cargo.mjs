@@ -5,9 +5,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 
-const output = path.resolve(
-  process.argv[2] || '/tmp/gold-caravan-overflow-3d.zip',
-);
+const output = path.resolve(process.argv[2] || '/tmp/gold-dust-caravan-3d.zip');
 const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'gold-cargo-pack-'));
 try {
   await fs.cp('web/public/models/gold-cargo', staging, { recursive: true });
@@ -45,9 +43,11 @@ try {
     'gold-cargo-scene',
     'elephant-reference-match',
     'gold-overflow-detail',
+    'gold-dust-detail',
   ]) {
     await sharp(staging + '/' + name + '.png')
-      .jpeg({ quality: 94, chromaSubsampling: '4:4:4' })
+      .resize({ width: 960, withoutEnlargement: true })
+      .jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
       .toFile(staging + '/' + name + '.jpg');
     await fs.unlink(staging + '/' + name + '.png');
   }
@@ -60,13 +60,14 @@ try {
         'elephant-reference-match.png',
         'elephant-reference-match.jpg',
       )
-      .replaceAll('gold-overflow-detail.png', 'gold-overflow-detail.jpg') +
-      '\nScene images in this ZIP are JPEG previews. Transparent directions use lossless WebP with verified visible pixel hashes in VIEW-INTEGRITY.json. Original PNG renders remain in the repository.\n',
+      .replaceAll('gold-overflow-detail.png', 'gold-overflow-detail.jpg')
+      .replaceAll('gold-dust-detail.png', 'gold-dust-detail.jpg') +
+      '\nScene images in this ZIP are compact JPEG previews. Transparent directions use lossless WebP with verified visible pixel hashes in VIEW-INTEGRITY.json. Original full-resolution PNG renders remain in the repository.\n',
   );
   await fs.mkdir(staging + '/reference', { recursive: true });
   await sharp('art/sprites/source/gold-cargo/elephant-reference-study.png')
-    .resize({ width: 1200 })
-    .jpeg({ quality: 93, chromaSubsampling: '4:4:4' })
+    .resize({ width: 1024 })
+    .jpeg({ quality: 90, chromaSubsampling: '4:4:4' })
     .toFile(staging + '/reference/elephant-design-study.jpg');
   const files = [
     'packages/shared/gold-cargo.ts',
@@ -180,8 +181,11 @@ print('Verified every ZIP entry, path, checksum and the strict 30 MB limit.')
     file: output,
     bytes: bytes.length,
     sha256: createHash('sha256').update(bytes).digest('hex'),
-    newModels: 17,
-    includedPeopleRigs: 10,
+    newModels: JSON.parse(await fs.readFile(staging + '/manifest.json', 'utf8'))
+      .models.length,
+    includedPeopleRigs: JSON.parse(
+      await fs.readFile(staging + '/manifest.json', 'utf8'),
+    ).people.length,
     previewSeconds: 20,
   };
   await fs.writeFile(output + '.json', JSON.stringify(result, null, 2) + '\n');

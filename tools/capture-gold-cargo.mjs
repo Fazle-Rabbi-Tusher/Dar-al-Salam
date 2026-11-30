@@ -4,8 +4,7 @@ import { chromium } from '@playwright/test';
 import sharp from 'sharp';
 
 const out = 'web/public/models/gold-cargo';
-const hdOutput =
-  process.env.CARGO_HD_OUTPUT || '/tmp/gold-caravan-overflow-hd.mp4';
+const hdOutput = process.env.CARGO_HD_OUTPUT || '/tmp/gold-dust-caravan-hd.mp4';
 const frames = '.playwright/gold-cargo-frames';
 await fs.rm(frames, { recursive: true, force: true });
 await fs.mkdir(frames, { recursive: true });
@@ -68,6 +67,8 @@ try {
       'camel-loaded',
       'howdah',
       'treasury-collection',
+      'gold-pouches',
+      'gold-dust-sacks',
     ].includes(id);
     for (const angle of detailed
       ? ['front', 'rear', 'left', 'isometric']
@@ -130,6 +131,16 @@ try {
     out + '/gold-overflow-detail.png',
     Buffer.from(treasure.split(',')[1], 'base64'),
   );
+  await load('gold-dust-collection');
+  const dust = await page.evaluate(() => {
+    const v = window.__goldCargo;
+    v.angle('isometric');
+    return v.renderer.domElement.toDataURL('image/png');
+  });
+  await fs.writeFile(
+    out + '/gold-dust-detail.png',
+    Buffer.from(dust.split(',')[1], 'base64'),
+  );
   await load('procession-scene');
   await page.setViewportSize({ width: 1280, height: 960 });
   await page.evaluate(() => {
@@ -155,13 +166,14 @@ try {
   );
   await page.setViewportSize({ width: 960, height: 720 });
   await page.evaluate(() => window.dispatchEvent(new Event('resize')));
-  // Six seconds of the moving loaded elephant, four of the camel, four
-  // orbiting the treasury, then six of the giving stop. All are real meshes.
+  // A complete 20-second tour of the animals, treasury, dust collection and
+  // giving stop. Every segment records the actual meshes.
   const clips = [
-    ['elephant-loaded', 144, 'Walk', 0],
-    ['camel-loaded', 96, 'Walk', 1],
-    ['treasury-collection', 96, 'Rest', 0],
-    ['procession-scene', 144, 'Rest', 0.1],
+    ['elephant-loaded', 120, 'Walk', 0],
+    ['camel-loaded', 72, 'Walk', 1],
+    ['treasury-collection', 72, 'Rest', 0],
+    ['gold-dust-collection', 96, 'Rest', 0],
+    ['procession-scene', 120, 'Rest', 0.1],
   ];
   let count = 0;
   for (const [name, length, mode, start] of clips) {
@@ -290,15 +302,15 @@ execFileSync(
     '-frames:v',
     '480',
     '-vf',
-    'scale=768:576:flags=neighbor',
+    'scale=512:384:flags=neighbor',
     '-c:v',
     'libx264',
     '-crf',
     '26',
     '-maxrate',
-    '800k',
+    '250k',
     '-bufsize',
-    '1600k',
+    '500k',
     '-pix_fmt',
     'yuv420p',
     '-movflags',

@@ -1,6 +1,6 @@
 {
   "format": "glTF 2.0 binary",
-  "revision": "gold-overflow-v3",
+  "revision": "gold-dust-v4",
   "units": "meters",
   "ticksPerSecond": 12,
   "loopTicks": 240,
@@ -125,8 +125,19 @@
     {
       "id": "gold-pouches",
       "file": "gold-pouches.glb",
-      "bytes": 103360,
-      "sha256": "515279f24c90bd4336ae3b9741c276e2e814f3857c9fbb4860fabae6224c6635",
+      "bytes": 685528,
+      "sha256": "07347dc29daaa3ffaa37e0d0edd1a4f9bf2ef60cc8cbd246ef02aa1aa2bbd9eb",
+      "nodes": 3,
+      "animations": [],
+      "animationTracks": 0,
+      "duration": 0,
+      "geometryEncoding": "KHR_mesh_quantization; no external decoder"
+    },
+    {
+      "id": "gold-dust-sacks",
+      "file": "gold-dust-sacks.glb",
+      "bytes": 890584,
+      "sha256": "88ff24884ab26a2f6c60cb056eea3f82a0f51d4012e41a51e6e09b92885b16cc",
       "nodes": 3,
       "animations": [],
       "animationTracks": 0,
@@ -191,9 +202,9 @@
     {
       "id": "treasury-collection",
       "file": "treasury-collection.glb",
-      "bytes": 8696332,
-      "sha256": "57cdab60c7abba01e05fd94ac92a00ec9d60bbe1a88810fdcf761d209caa3328",
-      "nodes": 40,
+      "bytes": 10165896,
+      "sha256": "32d5918e47ad57b943a8eeb44693cf24f51d7ea47b02cce9e770a31dcf9f6867",
+      "nodes": 42,
       "animations": [],
       "animationTracks": 0,
       "duration": 0,

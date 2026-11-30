@@ -18,11 +18,11 @@ disk staff. His standing avatar, named card and review fields are unchanged.
 
 ## Asset inventory
 
-The bundle has seventeen cargo/animal models and ten figure/rig models:
+The bundle has eighteen cargo/animal models and ten figure/rig models:
 
 - `elephant-loaded`, `camel-loaded`, `howdah` and `treasury-collection`.
 - `gold-bowl`, `gold-basket`, `lidded-basket`, `treasure-chest`, `coin-hoard`,
-  `gold-ingots`, `gold-urn`, `gold-ewer`, `gold-pouches`, `rolled-carpets`,
+  `gold-ingots`, `gold-urn`, `gold-ewer`, `gold-pouches`, `gold-dust-sacks`, `rolled-carpets`,
   `water-skins`, `rope-coils` and `jewelry-tray`.
 - Six individual supporting people, the paired chest carriers, the gold-sharing
   pair, mounted Mansa Musa and a guard, under `people/`.
@@ -45,6 +45,15 @@ scene has additional foreground gold. Floor scatter belongs to the stationary
 treasury; the animals and carriers keep their supported loads. The native
 treasury sits slightly farther inside its original cleared plot to contain
 the larger spill. The approved elephant anatomy and howdah are retained.
+
+The gold-dust edition adds open and tied leather pouches with side stitching,
+drawstrings and rolled mouths, larger canvas and leather sacks, settled powder
+heaps, tiny faceted grains and a shallow brass measuring scoop. Dust has a
+rougher metallic finish than the coins. Sackcloth reuses the existing linen
+map with a warm canvas tint; the leather and every original texture PNG are
+retained. Pouches and sacks have independent rotatable GLBs. The reusable
+`gold-dust-collection` view composes both assets. The treasury and the right-hand
+travel equipment also display the sacks in the native world.
 
 ## Materials and the portable bundle
 
@@ -119,6 +128,7 @@ The MP4 is a twenty-second actual-model tour. The separately published HD
 version retains the full recorded resolution. Transparent PNG directions and
 `elephant-reference-match.png` also render the actual meshes.
 `gold-overflow-detail.png` is a close view of the actual treasury and spill.
+`gold-dust-detail.png` shows the actual leather pouches and filled sacks.
 The generated `elephant-reference-study.png` is design-reference artwork,
 clearly separate from those mesh previews. Original material and facial PNGs are
 preserved in the repository; prepared material maps and relevant source
@@ -129,6 +139,8 @@ WebP at their full original resolution. Every decoded RGBA byte is compared,
 and `SOURCE-ART-INTEGRITY.json` records the original PNG and decoded pixel
 hashes. All runtime texture PNGs retain their original bytes. The ZIP contains
 a smaller MP4 of the entire sequence; the HD recording is published separately.
+Scene JPEG previews in the ZIP are compact copies; full-resolution actual PNGs
+remain in the repository and published downloads.
 
 Rebuild using `tools/prepare-gold-cargo-refinement.mjs`,
 `tools/prepare-gold-carrier-art.mjs`, then:
@@ -137,7 +149,7 @@ Rebuild using `tools/prepare-gold-cargo-refinement.mjs`,
 node --import tsx tools/export-refined-gold-cargo.mjs
 node tools/optimize-gold-cargo.mjs
 node tools/capture-gold-cargo.mjs
-node tools/package-gold-cargo.mjs /tmp/gold-caravan-overflow-3d.zip
+node tools/package-gold-cargo.mjs /tmp/gold-dust-caravan-3d.zip
 ```
 
 Validation covers loop closure, reference-specific proportions, planted feet,
